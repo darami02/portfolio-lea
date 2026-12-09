@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Serenité Process — Portfolio — Design by Lea</title>
+<link rel="icon" type="image/png" sizes="512x512" href="../../favicons/serenite.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Domine:wght@400;500&family=Lora:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700&family=Sansation:wght@300;400;700&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Serif+Display:wght@400;500;600;700&family=Bitter:wght@400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&display=swap">
 <style>:root{
@@ -349,7 +350,7 @@ a{color:inherit;text-decoration:none}
 .pv2{background:#000;line-height:0;overflow:hidden}
 .pv2 img{display:block;width:100%;height:auto}
 .mpg{background:#fff;overflow:hidden;line-height:1}
-.mpg .mpi{position:relative;container-type:inline-size;width:100%;max-width:2000px;margin:0 auto;overflow:hidden}
+.mpg .mpi{position:relative;container-type:inline-size;width:100%;max-width:2576px;margin:0 auto;overflow:hidden}
 .mpg .mcol{position:absolute;z-index:2;left:22.95cqw;width:54.05cqw;background:#000;box-shadow:0 0 2cqw rgba(0,0,0,.32)}
 .mpg .mhero{position:absolute;left:0;width:100%;display:block;z-index:1}
 .mpg .mcolw{position:absolute;z-index:2;filter:drop-shadow(-.26cqw .26cqw .31cqw rgba(0,0,0,.25)) drop-shadow(.26cqw .1cqw .21cqw rgba(0,0,0,.25))}
@@ -401,7 +402,7 @@ a{color:inherit;text-decoration:none}
 .plp-s{background:#e5e5e5;overflow:hidden;line-height:1}
 .plp-s{background:#e5e5e5;overflow:hidden;line-height:1}
 .plp-s{background:#e5e5e5;overflow:hidden;line-height:1}
-.plp-s .plpi{position:relative;width:100%;max-width:2000px;margin:0 auto;aspect-ratio:2000/1125}
+.plp-s .plpi{position:relative;width:100%;max-width:2576px;margin:0 auto;aspect-ratio:2000/1125}
 .plp-s .plp{position:absolute;container-type:inline-size;overflow:hidden}
 .plp-s .i{position:absolute;display:block;object-fit:cover}
 .plp-s .l{position:absolute;height:1px}
@@ -418,9 +419,9 @@ a{color:inherit;text-decoration:none}
 .plp-s .lora{font-family:'Lora',serif}
 .plp-s .plt-d{position:absolute;left:70.9%;top:68.5%;color:#000}
 .plp-s .plt h3{margin:0 0 3.6%;font:600 1.2vw/normal 'Lora',serif;letter-spacing:0}
-.plp-s .plt-d h3{font-size:min(1.2vw,24px)}
-.plp-s .plt h4{margin:0 0 2.6%;font:700 min(1.3vw,26px)/1.5 'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;letter-spacing:-.02em;color:#000;white-space:nowrap}
-.plp-s .plt p{margin:0;font:500 min(.8vw,16px)/1.5 'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;letter-spacing:-.02em;color:#000;white-space:nowrap}
+.plp-s .plt-d h3{font-size:min(1.2vw,30.912px)}
+.plp-s .plt h4{margin:0 0 2.6%;font:700 min(1.3vw,33.488px)/1.5 'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;letter-spacing:-.02em;color:#000;white-space:nowrap}
+.plp-s .plt p{margin:0;font:500 min(.8vw,20.608px)/1.5 'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;letter-spacing:-.02em;color:#000;white-space:nowrap}
 .plp-s .plt-m{display:none}
 @media (max-width:900px){.plp-s .plt-d{display:none}
 .plp-s .plt-m{display:block;padding:44px 24px 24px}
@@ -1342,9 +1343,9 @@ all.slice(k).forEach(function(e){if(e.id==='trend-line'||e.id==='trend'||e.id===
 })();
 </script>
 <script>
-(function(){var o=document.getElementById('outro');if(!o)return;var U='https://claude.ai/artifact/FJK4Gp6siTRQUkMe6613NF';
-function go(){window.open(U,'_blank','noopener')}
-o.setAttribute('role','link');o.setAttribute('tabindex','0');o.setAttribute('aria-label','Outro — Serenité 웹사이트 메인페이지 새 창으로 열기');
+(function(){var o=document.getElementById('outro');if(!o)return;var U='../website/index.html';
+function go(){location.href=U}
+o.setAttribute('role','link');o.setAttribute('tabindex','0');o.setAttribute('aria-label','Outro — Serenité 웹사이트 메인페이지로 이동');
 o.addEventListener('click',go);o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});})();
 </script>
 <script>
@@ -1359,14 +1360,22 @@ var o2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isInter
 </script>
 <script>
 window.__aScroll=function(tf,dur){
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var LOCK_MAX=3000; // 스크롤 잠금 최대 시간(ms): 무슨 일이 있어도 이 시간 뒤에는 해제
+var mm=window.matchMedia?function(q){return matchMedia(q).matches}:function(){return false};
+if(mm('(prefers-reduced-motion:reduce)'))return;
 var y0=scrollY,y1=Math.round(tf());if(Math.abs(y1-y0)<8||y1<y0-400)return;
-var ev=['wheel','touchstart','mousedown','keydown'],stop=false,t0=null;
-function rm(){ev.forEach(function(e){removeEventListener(e,cancel)})}
-function cancel(){stop=true;rm()}
-ev.forEach(function(e){addEventListener(e,cancel,{passive:true})});
+// 데스크톱만 잠금. 900px 이하·터치 기기는 기존처럼 터치하면 바로 자동 스크롤 취소
+var lock=!mm('(max-width:900px)')&&!mm('(pointer:coarse)');
+var ev=lock?['mousedown','keydown']:['wheel','touchstart','mousedown','keydown'];
+var stop=false,t0=null,cur=y0,timer=null;
+function block(e){if(e.cancelable)e.preventDefault()}
+function hold(){if(!stop&&Math.abs(scrollY-cur)>1)window.scrollTo({top:cur,behavior:'instant'})}
+function end(){if(stop)return;stop=true;clearTimeout(timer);ev.forEach(function(e){removeEventListener(e,end)});
+if(lock){removeEventListener('wheel',block,{passive:false});removeEventListener('scroll',hold)}}
+ev.forEach(function(e){addEventListener(e,end,{passive:true})});
+if(lock){addEventListener('wheel',block,{passive:false});addEventListener('scroll',hold,{passive:true});timer=setTimeout(end,Math.min(dur,LOCK_MAX))}
 function step(t){if(stop)return;if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-window.scrollTo({top:y0+(y1-y0)*e,behavior:'instant'});if(p<1)requestAnimationFrame(step);else rm()}
+cur=Math.round(y0+(y1-y0)*e);window.scrollTo({top:cur,behavior:'instant'});if(p<1)requestAnimationFrame(step);else end()}
 requestAnimationFrame(step)};
 </script>
 <script>
