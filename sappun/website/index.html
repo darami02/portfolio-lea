@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAPPUN | Everyday Shoes for Every Woman</title>
+  <meta name="description" content="편안함과 세련됨을 함께 담은 데일리 슈즈 브랜드, 사뿐" />
+
+  <!-- Fonts: SUIT (한글/본문), Baskervville (영문) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:wght@400;500;600;700&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- 스크롤 페이드업: JS가 켜져 있고 모션 줄이기 설정이 아닐 때만 숨겨 두었다가 보여줌 -->
+  <script>
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+    }
+  </script>
+</head>
+<body>
+  <!-- 로고 심볼 (원본 logo_1.svg를 코드로 넣음, 색은 currentColor) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="logo-sappun" viewBox="0 0 234 51"><path d="M14.3971 18.7374C10.1267 15.6375 6.47542 11.7602 6.42571 7.92816C6.40312 6.10251 6.89568 4.9773 7.57352 4.28138C8.02541 3.81141 10.4973 1.5881 16.4939 4.68357C20.0412 6.38269 23.1051 9.74477 24.1128 11.1366L27.7054 4.57511C27.7054 4.57511 23.1729 0.806325 15.9923 0.905741C10.9582 0.905741 6.93635 2.76754 5.0384 5.96242C4.19788 7.38137 3.45677 9.20702 3.26698 11.2315C2.86479 15.5109 3.37995 18.0641 6.92279 21.137C7.36565 21.5211 22.0612 33.0489 22.739 33.6183C24.8268 35.3716 26.2412 36.655 26.3858 39.3438C26.4355 40.2973 26.1463 43.6232 20.6739 44.1429C16.9006 44.5857 11.7942 43.3747 6.83693 39.4974C6.05516 38.8874 5.25531 38.1282 4.57295 37.256L1.35547 43.5238C1.35547 43.5238 2.06946 44.4366 3.23083 45.2184C7.34305 47.9794 12.2868 49.8729 16.8599 49.2538C23.0735 48.4178 27.511 43.9034 28.2883 35.6202C28.6724 31.5531 26.8694 28.9638 24.768 26.8354C23.9772 26.031 16.1007 19.9756 14.4016 18.742L14.3971 18.7374Z"/><path d="M57.741 0.938721C57.741 0.938721 54.9347 2.23565 53.4977 2.82763C52.3182 3.31116 51.7624 3.57778 51.7624 3.57778C51.7624 3.57778 46.4436 20.343 42.8963 31.5454H39.3579L39.2179 31.8121L40.3657 32.9328H42.4127C42.4127 32.9328 39.2766 42.7298 39.01 43.5025C38.7434 44.2753 36.9268 49.3365 36.9268 49.3365H38.9693L44.2474 32.9373H60.8229L65.8389 49.3365H73.1686C73.1686 49.3365 71.4152 44.5057 69.8291 39.4716C68.3333 34.7358 66.7833 29.8192 66.3992 28.5946C65.7756 26.6198 57.7455 0.943239 57.7455 0.943239L57.741 0.938721ZM44.6858 31.568L52.5306 6.80429L60.3439 31.568H44.6858Z"/><path d="M98.5056 1.42676C98.361 1.41772 97.1589 1.39061 94.9401 1.87414C94.2939 2.01422 88.4962 3.32923 88.4962 3.32923V1.73857H81.7539C81.7539 1.73857 81.8578 4.10649 81.8578 5.73782V48.8575H88.3787L88.4238 30.4564C88.4238 30.4564 90.5071 31.9612 94.1222 32.1148C96.2326 32.2052 98.7541 31.8618 101.154 30.8721C104.597 29.4532 107.964 26.6062 109.911 21.1745C114.218 9.15865 105.008 1.73857 98.5101 1.41772L98.5056 1.42676ZM88.4916 26.5746V4.35051C88.4916 4.35051 90.2856 4.07034 91.9441 3.74045C93.72 3.38346 95.1977 3.93025 96.5308 4.55386C97.168 4.85211 104.335 8.74743 105.144 19.1048C105.627 25.2912 103.183 29.0148 100.286 30.6326C94.7097 33.7462 88.4736 26.5565 88.4916 26.5746Z"/><path d="M136.356 1.42444C136.212 1.4154 135.01 1.38829 132.791 1.87181C132.145 2.0119 126.347 3.32691 126.347 3.32691V1.73625H119.604C119.604 1.73625 119.708 4.10417 119.708 5.7355V48.8551H126.229L126.274 30.4586C126.274 30.4586 128.358 31.9634 131.973 32.117C134.083 32.2074 136.605 31.864 139.004 30.8743C142.448 29.4554 145.814 26.6084 147.762 21.1767C152.068 9.16085 142.859 1.74077 136.361 1.41992L136.356 1.42444ZM126.347 26.5723V4.34819C126.347 4.34819 128.141 4.06801 129.799 3.73813C131.575 3.38114 133.053 3.92793 134.386 4.55154C135.023 4.84979 142.19 8.74511 142.999 19.1025C143.483 25.2889 141.038 29.0125 138.141 30.6303C132.565 33.7438 126.329 26.5542 126.347 26.5723Z"/><path d="M182.317 1.13086V33.3102C182.584 46.4738 174.608 48.4034 173.347 48.4034H172.959C171.698 48.4034 163.722 46.4738 163.988 33.3102V1.13086H157.454V32.9803C157.454 33.866 157.54 37.689 158.408 39.9937C159.75 43.5681 162.416 49.0993 172.873 49.1445C172.841 49.1445 173.465 49.1445 173.433 49.1445C183.894 49.0993 186.556 43.5681 187.898 39.9937C188.766 37.689 188.852 33.866 188.852 32.9803V1.13086H182.317Z"/><path d="M230.85 1.74981V36.053H230.652L203.904 1.40186C203.904 1.40186 202.345 2.28757 200.827 3.07386C199.105 3.96861 197.438 4.7549 197.438 4.7549L199.051 6.86073V48.8732H200.687V8.81742L232.265 48.8732H232.477V1.74981H230.841H230.85Z"/></symbol>
+  </svg>
+
+  <!-- ================= Header ================= -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="#" data-text="ABOUT">ABOUT</a></li>
+          <li><a href="#" data-text="NEW">NEW</a></li>
+          <li><a href="#" data-text="BEST">BEST</a></li>
+          <li><a href="#" data-text="EDITORIAL">EDITORIAL</a></li>
+          <li><a href="#" data-text="OFFLINESTORE">OFFLINESTORE</a></li>
+        </ul>
+      </nav>
+
+      <h1 class="logo">
+        <a href="index.html" aria-label="SAPPUN 홈"><svg class="logo__mark" viewBox="0 0 234 51" aria-hidden="true" focusable="false"><use href="#logo-sappun"/></svg></a>
+      </h1>
+
+      <ul class="util">
+        <li>
+          <a href="#" aria-label="검색">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="9.5" r="5.5"/><path d="M13.6 13.6 20 20"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="마이페이지">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20v-1.2c0-2.6 3.2-4.3 7.2-4.3s7.2 1.7 7.2 4.3V20z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="장바구니">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.7l2.6 11h10.4l2.3-8H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="언어 선택">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6z"/></svg>
+          </a>
+        </li>
+        <li class="util__menu">
+          <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3.5 7h17"/><path class="l2" d="M3.5 12h17"/><path class="l3" d="M3.5 17h17"/></svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 모바일 메뉴 -->
+    <nav class="gnb-mobile" id="gnb-mobile" aria-label="모바일 메뉴" aria-hidden="true" inert>
+      <ul>
+        <li><a href="#">ABOUT</a></li>
+        <li><a href="#">NEW</a></li>
+        <li><a href="#">BEST</a></li>
+        <li><a href="#">EDITORIAL</a></li>
+        <li><a href="#">OFFLINESTORE</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= Main Banner ================= -->
+    <section class="main-banner" aria-label="메인 배너">
+      <img class="main-banner__img" src="images/main-banner.jpg" width="2576" height="1449"
+           alt="흰 커튼 옆 벽에 트렌치코트를 입은 여성의 그림자가 드리워지고, 바닥에 검은 펌프스 한 켤레가 놓여 있다" />
+      <div class="main-banner__copy">
+        <p class="main-banner__title">Everyday Shoes for<br />Every Woman</p>
+      </div>
+    </section>
+    <!-- ================= Category Navigation ================= -->
+    <section class="category" aria-label="카테고리 바로가기">
+      <div class="category__inner">
+        <ul class="category__list">
+          <li>
+            <a href="#" class="category__item">
+              <span class="category__thumb"><img src="images/category/flats.jpg" width="306" height="306" alt="" loading="lazy" /></span>
+              <span class="category__name">Flats</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="category__item">
+              <span class="category__thumb"><img src="images/category/heels-pumps.jpg" width="306" height="306" alt="" loading="lazy" /></span>
+              <span class="category__name">Heels Pumps</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="category__item">
+              <span class="category__thumb"><img src="images/category/slingbacks.jpg" width="306" height="306" alt="" loading="lazy" /></span>
+              <span class="category__name">Slingbacks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="category__item">
+              <span class="category__thumb"><img src="images/category/loafers.jpg" width="306" height="306" alt="" loading="lazy" /></span>
+              <span class="category__name">Loafers Bloafers</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="category__item">
+              <span class="category__thumb"><img src="images/category/sneakers.jpg" width="306" height="306" alt="" loading="lazy" /></span>
+              <span class="category__name">Sneakers</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="category__item">
+              <span class="category__thumb"><img src="images/category/sandals-mules.jpg" width="306" height="306" alt="" loading="lazy" /></span>
+              <span class="category__name">Sandals Mules</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="category__item">
+              <span class="category__thumb"><img src="images/category/boots.jpg" width="254" height="306" alt="" loading="lazy" /></span>
+              <span class="category__name">Boots</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="category__item">
+              <span class="category__thumb"><img src="images/category/wedding.jpg" width="306" height="306" alt="" loading="lazy" /></span>
+              <span class="category__name">Wedding</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ================= Define Your Style (Look Curation) ================= -->
+    <section class="style" aria-labelledby="style-title">
+      <div class="style__head">
+        <h2 class="sec-title" id="style-title">Define Your Style</h2>
+        <div class="style__bar">
+          <div class="style__tabs" role="tablist" aria-label="룩 선택">
+            <button type="button" role="tab" class="style__tab" aria-selected="true"  data-look="guest" data-text="하객룩">하객룩</button>
+            <button type="button" role="tab" class="style__tab" aria-selected="false" data-look="daily" data-text="데일리룩">데일리룩</button>
+            <button type="button" role="tab" class="style__tab" aria-selected="false" data-look="date" data-text="데이트룩">데이트룩</button>
+            <button type="button" role="tab" class="style__tab" aria-selected="false" data-look="travel" data-text="여행룩">여행룩</button>
+            <button type="button" role="tab" class="style__tab" aria-selected="false" data-look="office" data-text="출근룩">출근룩</button>
+          </div>
+          <a href="#" class="more-link" data-text="전체보기">전체보기</a>
+        </div>
+      </div>
+
+      <div class="style__slider" role="tabpanel" aria-live="polite">
+        <ul class="product-track" id="style-track"><!-- js/main.js에서 렌더링 --></ul>
+      </div>
+
+      <div class="progress" aria-hidden="true"><span class="progress__bar" id="style-progress"></span></div>
+    </section>
+    <!-- ================= NEW ITEM ================= -->
+    <section class="new" aria-labelledby="new-title">
+      <div class="sec-head">
+        <h2 class="sec-title sec-title--caps" id="new-title">NEW ITEM</h2>
+        <a href="#" class="more-link" data-text="전체보기">전체보기</a>
+      </div>
+
+      <div class="new__body">
+        <a href="#" class="new__feature">
+          <span class="new__feature-thumb">
+            <img src="images/products/new-main.jpg" width="1488" height="1546" alt="네이린 스퀘어 샌들힐 (5cm)" loading="lazy" />
+          </span>
+          <span class="new__feature-name">네이린 스퀘어 샌들힐 (5cm)</span>
+          <span class="new__tags">#쿠션 #몰드창 #유연성</span>
+        </a>
+
+        <ul class="new__grid">
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/new-01.jpg" width="607" height="525" alt="베로니 스퀘어 메쉬 샌들 뮬 (1.5 / 4cm)" loading="lazy" /></span>
+              <span class="product-card__name">베로니 스퀘어 메쉬 샌들 뮬 (1.5 / 4cm)</span>
+              <span class="price">
+                <span class="price__rate">20%</span>
+                <span class="price__now">36,720원</span>
+                <span class="price__was"><span class="sr-only">정가 </span>45,900원</span>
+              </span>
+            </a>
+          </li>
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/new-02.jpg" width="607" height="520" alt="비에나 버클 스트랩 샌들 (1.5cm)" loading="lazy" /></span>
+              <span class="product-card__name">비에나 버클 스트랩 샌들 (1.5cm)</span>
+              <span class="price">
+                <span class="price__now">49,900원</span>
+              </span>
+            </a>
+          </li>
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/new-03.jpg" width="608" height="529" alt="몬시노 에나멜 리본 샌들힐 (5cm)" loading="lazy" /></span>
+              <span class="product-card__name">몬시노 에나멜 리본 샌들힐 (5cm)</span>
+              <span class="price">
+                <span class="price__now">52,900원</span>
+              </span>
+            </a>
+          </li>
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/new-04.jpg" width="389" height="467" alt="델리오 스퀘어 부츠 샌들 (3cm)" loading="lazy" style="padding:13% 0" /></span>
+              <span class="product-card__name">델리오 스퀘어 부츠 샌들 (3cm)</span>
+              <span class="price">
+                <span class="price__rate">20%</span>
+                <span class="price__now">58,320원</span>
+                <span class="price__was"><span class="sr-only">정가 </span>72,900원</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ================= Weekly Best ================= -->
+    <section class="best" aria-labelledby="best-title">
+      <div class="sec-head">
+        <div class="best__title-wrap">
+          <h2 class="sec-title best__title" id="best-title">Weekly Best</h2>
+          <p class="best__sub">사뿐의 베스트셀러를 한눈에!</p>
+        </div>
+        <a href="#" class="more-link" data-text="전체보기">전체보기</a>
+      </div>
+
+      <ol class="best__list">
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/best-01.jpg" width="730" height="701" alt="로사엘 리본 메쉬 뮬 슬리퍼 (2cm)" loading="lazy" /></span>
+              <span class="product-card__name">로사엘 리본 메쉬 뮬 슬리퍼 (2cm)</span>
+              <span class="price">
+                <span class="price__rate">20%</span>
+                <span class="price__now">42,320원</span>
+                <span class="price__was"><span class="sr-only">정가 </span>52,900원</span>
+              </span>
+            </a>
+          </li>
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/best-02.jpg" width="730" height="690" alt="레이첼 라운드 스트랩 샌들 (2cm)" loading="lazy" /></span>
+              <span class="product-card__name">레이첼 라운드 스트랩 샌들 (2cm)</span>
+              <span class="price">
+                <span class="price__rate">15%</span>
+                <span class="price__now">40,720원</span>
+                <span class="price__was"><span class="sr-only">정가 </span>47,900원</span>
+              </span>
+            </a>
+          </li>
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/best-03.jpg" width="730" height="706" alt="클라엔 리본 메리제인 플랫슈즈 (1cm)" loading="lazy" /></span>
+              <span class="product-card__name">클라엔 리본 메리제인 플랫슈즈 (1cm)</span>
+              <span class="price">
+                <span class="price__now">59,900원</span>
+              </span>
+            </a>
+          </li>
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/best-04.jpg" width="730" height="680" alt="벨리르 링클 뮬 슬리퍼 (2 / 5cm)" loading="lazy" /></span>
+              <span class="product-card__name">벨리르 링클 뮬 슬리퍼 (2 / 5cm)</span>
+              <span class="price">
+                <span class="price__now">45,900원</span>
+              </span>
+            </a>
+          </li>
+      </ol>
+    </section>
+    <!-- ================= Promotion Banner ================= -->
+    <section class="promo" aria-label="기획전">
+      <a href="#" class="promo__item" style="--shade:.8">
+        <img src="images/promo-summer.jpg" width="1920" height="1900" loading="lazy"
+             alt="모래 위에 놓인 브라운 스트랩 샌들과 선글라스, 선크림, 분홍 꽃" />
+        <span class="promo__text">
+          <span class="promo__title">SUMMER SANDALS</span>
+          <span class="promo__desc">가볍게 신고, 시원하게 걷는 여름<br />매일의 스타일에 편안함을 더하는 샌들을 만나보세요</span>
+        </span>
+        <span class="promo__cta" data-text="여름 샌들 보러가기">여름 샌들 보러가기</span>
+      </a>
+      <a href="#" class="promo__item" style="--shade:.45">
+        <img src="images/promo-wedding.jpg" width="1920" height="1900" loading="lazy"
+             alt="진주 장식 베일 위의 비즈 장식 화이트 웨딩 슈즈와 반지 케이스, 흰 장미 부케" />
+        <span class="promo__text">
+          <span class="promo__title">WEDDING SHOES</span>
+          <span class="promo__desc">특별한 순간을 완성하는 섬세한 선택<br />드레스와 자연스럽게 어우러지는 웨딩 슈즈를 만나보세요</span>
+        </span>
+        <span class="promo__cta" data-text="웨딩 슈즈 보러가기">웨딩 슈즈 보러가기</span>
+      </a>
+    </section>
+    <!-- ================= Concept Curation ================= -->
+    <section class="concept" aria-labelledby="concept-title">
+      <div class="concept__visual">
+        <img src="images/concept.jpg" width="2576" height="927" loading="lazy"
+             alt="햇살이 드는 헤링본 마루와 흰 러그 경계에 놓인 베이지 리본 펌프스 한 켤레" />
+      </div>
+
+      <div class="concept__panel">
+        <div class="concept__intro">
+          <h2 class="concept__title" id="concept-title">SOFT OFFICE<br />STYLE</h2>
+          <p class="concept__desc"><strong>편안함과 세련된 분위기</strong>를<br />함께 담은 슈즈를 소개합니다</p>
+        </div>
+
+        <ul class="concept__list">
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/office-01.jpg" width="647" height="633" alt="렌시아 버클 스트랩 슬링백힐 (5 / 7cm)" loading="lazy" /></span>
+              <span class="product-card__name">렌시아 버클 스트랩 슬링백힐 (5 / 7cm)</span>
+              <span class="price">
+                <span class="price__now">62,900원</span>
+              </span>
+            </a>
+          </li>
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/office-02.jpg" width="647" height="634" alt="벨로나 스퀘어 슬링백힐 (4cm)" loading="lazy" /></span>
+              <span class="product-card__name">벨로나 스퀘어 슬링백힐 (4cm)</span>
+              <span class="price">
+                <span class="price__rate">50%</span>
+                <span class="price__now">28,950원</span>
+                <span class="price__was"><span class="sr-only">정가 </span>57,900원</span>
+              </span>
+            </a>
+          </li>
+          <li class="product-card">
+            <a href="#">
+              <span class="product-card__thumb"><img src="images/products/office-03.jpg" width="648" height="621" alt="이로베 투톤 슬링백힐 (5cm)" loading="lazy" /></span>
+              <span class="product-card__name">이로베 투톤 슬링백힐 (5cm)</span>
+              <span class="price">
+                <span class="price__rate">50%</span>
+                <span class="price__now">29,950원</span>
+                <span class="price__was"><span class="sr-only">정가 </span>59,900원</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ================= REAL REVIEW ================= -->
+    <section class="review" aria-labelledby="review-title">
+      <div class="review__main">
+        <div class="review__head">
+          <h2 class="sec-title sec-title--caps" id="review-title">REAL REVIEW</h2>
+          <p class="review__product">프레아 스틸레토 슬링백힐 (5 / 7cm)</p>
+        </div>
+        <ul class="review__list">
+          <li class="review-card">
+            <a href="#">
+              <span class="review-card__thumb"><img src="images/review/review-01.jpg" width="620" height="620" alt="검정 슬링백힐을 신은 리뷰 사진" loading="lazy" /></span>
+              <span class="stars" role="img" aria-label="별점 5점 만점에 5점"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg></span>
+              <span class="review-card__text">베이지만 신다가 무난하게 검정색도 사봤어요 디자인 자체가 워낙 이뻐서 뭘 입어도 이쁘고 깔끔한데 섹시해요 …</span>
+              <span class="review-card__meta"><span class="review-card__id">id01***</span><span class="review-card__date">26.07.22</span></span>
+            </a>
+          </li>
+          <li class="review-card">
+            <a href="#">
+              <span class="review-card__thumb"><img src="images/review/review-02.jpg" width="620" height="620" alt="화이트 슬링백힐과 청바지 착용 리뷰 사진" loading="lazy" /></span>
+              <span class="stars" role="img" aria-label="별점 5점 만점에 5점"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg></span>
+              <span class="review-card__text">웨딩슈즈 다 이쁜데 제가 7센티는 못할거같아서 보는데 프레아가 굽도 튼튼해서 좋을거같았어요 이거저거 …</span>
+              <span class="review-card__meta"><span class="review-card__id">id01***</span><span class="review-card__date">26.07.22</span></span>
+            </a>
+          </li>
+          <li class="review-card">
+            <a href="#">
+              <span class="review-card__thumb"><img src="images/review/review-03.jpg" width="620" height="620" alt="거울에 비친 화이트 슬링백힐 리뷰 사진" loading="lazy" /></span>
+              <span class="stars" role="img" aria-label="별점 5점 만점에 5점"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.81 0.95L15.00 7.69Q15.31 8.64 16.31 8.64L23.39 8.64Q24.39 8.64 23.58 9.23L17.85 13.39Q17.04 13.98 17.35 14.93L19.54 21.66Q19.85 22.61 19.04 22.02L13.31 17.86Q12.50 17.27 11.69 17.86L5.96 22.02Q5.15 22.61 5.46 21.66L7.65 14.93Q7.96 13.98 7.15 13.39L1.42 9.23Q0.61 8.64 1.61 8.64L8.69 8.64Q9.69 8.64 10.00 7.69L12.19 0.95Q12.50 0.00 12.81 0.95Z"/></svg></span>
+              <span class="review-card__text">매년 슬링백힐 화이트 사는데 8센치는 처음이에여 ㅎㅎ 높지만 편안한 구두는 사뿐 뿐일겁니당 ㅠㅠ , …</span>
+              <span class="review-card__meta"><span class="review-card__id">id01***</span><span class="review-card__date">26.07.22</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <a href="#" class="review__visual">
+        <img src="images/review/review-main.jpg" width="1210" height="1320" loading="lazy"
+             alt="흰 와이드 팬츠에 베이지 블록힐 슬링백을 신은 착화 컷" />
+      </a>
+    </section>
+    <!-- ================= Brand Introduction ================= -->
+    <section class="brand" aria-labelledby="brand-title">
+      <img class="brand__bg" src="images/brand.jpg" width="2880" height="1425" loading="lazy"
+           alt="올리브색 벨벳 소파 등받이에 팔을 걸친 손이 검은 펌프스 한 켤레를 들고 있다" />
+      <div class="brand__content">
+        <h2 class="brand__logo" id="brand-title"><svg class="logo__mark" viewBox="0 0 234 51" aria-hidden="true" focusable="false"><use href="#logo-sappun"/></svg><span class="sr-only">SAPPUN</span></h2>
+        <div class="brand__story">
+          <p>하루를 걷다 보면<br />조금 더 나답고 싶은 순간이 있습니다</p>
+          <p>평범한 일상 속에서도,<br />발끝만큼은 내 취향을 놓치고 싶지 않은 마음</p>
+          <p>사뿐은 그 순간,<br />당신의 걸음에 어울리는 스타일을 제안합니다</p>
+          <p>오늘의 분위기와 자연스럽게 이어지는 한 켤레로<br />당신다운 하루가 완성되기를 바랍니다</p>
+        </div>
+      </div>
+    </section>
+    <!-- ================= Instagram ================= -->
+    <section class="insta" aria-labelledby="insta-title">
+      <h2 class="insta__title" id="insta-title">Instagram</h2>
+      <p class="insta__tags">#사뿐 #발편한 #데일리슈즈</p>
+      <ul class="insta__list">
+        <li>
+          <a href="#" class="insta__item">
+            <img src="images/instagram/insta-01.jpg" width="654" height="878" alt="레드 발레 플랫슈즈 착화 컷" loading="lazy" />
+            <span class="insta__label">BALLET CORE<br />SHOES</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="insta__item">
+            <img src="images/instagram/insta-02.jpg" width="654" height="878" alt="브라운 스트랩 플립플롭 착화 컷" loading="lazy" />
+            <span class="insta__label">FEMININE MOOD<br />SHOES</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="insta__item">
+            <img src="images/instagram/insta-03.jpg" width="654" height="878" alt="블랙 메리제인 플랫슈즈를 손에 든 컷" loading="lazy" />
+            <span class="insta__label">MARY JANE FLAT<br />SHOES</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="insta__item">
+            <img src="images/instagram/insta-04.jpg" width="654" height="878" alt="베이지 슬링백힐 착화 컷" loading="lazy" />
+            <span class="insta__label">CLASSIC MOOD<br />SHOES</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- ================= Offline Store ================= -->
+    <section class="store" aria-labelledby="store-title">
+      <img class="store__bg" src="images/offline-store.jpg" width="2576" height="805" loading="lazy"
+           alt="조명이 비추는 흰 선반에 다양한 색의 펌프스와 슬링백이 진열된 사뿐 쇼룸" />
+      <div class="store__content">
+        <h2 class="store__title" id="store-title">SAPPUN OFFLINE STORE</h2>
+        <p class="store__sub">전국 오프라인 매장 보러가기!</p>
+        <a href="#" class="store__cta" data-text="가까운 매장 찾기">가까운 매장 찾기</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h2 class="footer__head">Customer Care</h2>
+          <a class="footer__tel" href="tel:15442767">1544 - 2767</a>
+          <p class="footer__hours">Mon - Fri 10:00 - 17:00</p>
+        </div>
+        <nav class="footer__col" aria-label="주문">
+          <h2 class="footer__head">Order</h2>
+          <ul class="footer__links"><li><a href="#">Order Tracking</a></li></ul>
+        </nav>
+        <nav class="footer__col" aria-label="약관">
+          <h2 class="footer__head">Legal</h2>
+          <ul class="footer__links">
+            <li><a href="#">Terms of use</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="소셜">
+          <h2 class="footer__head">Social</h2>
+          <ul class="footer__links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <address class="footer__info">
+        <span>F&amp;S Retail Co.,Ltd. <b>Email</b> biz@fnsretail.com</span>
+        <span><b>CEO</b> - HWANG JANG SOON <b>PERMIT NUMBER</b> - 제2017호-서울강남-01471호 <b>BUSINESS NUMBER</b> - 201-86-40287</span>
+        <span><b>ADDRESS</b> - 06034 서울특별시 압구정로 2길 45 청구빌딩 5층 <b>PERSONAL INFORMATION MANAGER</b> - HWANG JANG SOON</span>
+      </address>
+
+      <a href="index.html" class="footer__logo" aria-label="SAPPUN 홈"><svg class="logo__mark" viewBox="0 0 234 51" aria-hidden="true" focusable="false"><use href="#logo-sappun"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="토리든 공식몰 웹 리디자인 — 피부 고민별 탐색과 라인별 아이덴티티를 강화한 메인 페이지 (개인 포트폴리오)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23004f9e%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Georgia,serif%27 font-size=%2720%27 fill=%27%23fff%27 text-anchor=%27middle%27%3ET%3C/text%3E%3C/svg%3E" />
+  <title>Torriden</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&family=Playfair+Display:wght@400;700;800&family=Noto+Serif+Display:wght@400;500;700;800&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,500;1,500;1,600;1,700&family=Noto+Sans+KR:wght@400;500&family=Baskervville:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header" data-theme="light">
+    <a href="#" class="header__logo"><img src="images/logo.png" alt="Torriden" /></a>
+
+    <nav class="header__nav" id="gnb" aria-label="주 메뉴">
+      <a href="#" data-label="BRAND">BRAND</a>
+      <a href="#" data-label="SHOP">SHOP</a>
+      <a href="#" data-label="LINE">LINE</a>
+      <a href="#" data-label="EVENT">EVENT</a>
+      <a href="#" data-label="COMMUNITY">COMMUNITY</a>
+    </nav>
+
+    <div class="header__util">
+      <a href="#" aria-label="검색">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.2" /><path d="M14.6 14.6 20 20" /></svg>
+      </a>
+      <a href="#" aria-label="장바구니">
+        <svg viewBox="0 0 24 24"><path d="M5.5 7.5h13l-.9 12.2a1.4 1.4 0 0 1-1.4 1.3H7.8a1.4 1.4 0 0 1-1.4-1.3L5.5 7.5Z" /><path d="M9 9.5V6.5a3 3 0 0 1 6 0v3" /></svg>
+      </a>
+      <a href="#" aria-label="마이페이지">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6Z" /></svg>
+      </a>
+    </div>
+
+    <!-- 태블릿·모바일 메뉴 버튼 (1024px 이하에서만 보임) -->
+    <button class="header__menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== Main Banner (Slide) =====
+         data-theme : 슬라이드 위 헤더 색 (light = 흰 글씨, dark = 어두운 글씨) -->
+    <section class="banner" aria-roledescription="carousel" aria-label="메인 배너">
+      <div class="banner__track" data-slider-track>
+        <div class="banner__slide banner__slide--festa" data-theme="light" aria-label="1 / 3">
+          <img src="images/banner/festa.jpg" alt="토리든 다이빙샵 캠페인 비주얼" />
+          <div class="banner__copy">
+            <span class="banner__year">2025</span>
+            <h2 class="banner__title"><em>Ollive-Young</em><br /><span class="banner__festa">FESTA</span></h2>
+          </div>
+        </div>
+        <div class="banner__slide banner__slide--lip" data-theme="dark" aria-label="2 / 3">
+          <img src="images/banner/lip.jpg" alt="셀메이징 립 에센스를 바르는 모델" />
+          <div class="banner__copy">
+            <span class="banner__new">NEW</span>
+            <h2 class="banner__title">Cellmazing<br />Lip Essence</h2>
+          </div>
+        </div>
+        <div class="banner__slide banner__slide--soli" data-theme="light" aria-label="3 / 3">
+          <img src="images/banner/soli.jpg" alt="솔리 빌리지 팝업 스토어 미니어처" />
+          <div class="banner__copy">
+            <img class="banner__soli-logo" src="images/banner/soli-logo.png" alt="SOLI VILLAGE" />
+          </div>
+        </div>
+      </div>
+
+
+    </section>
+
+    <!-- ===== Best Customer Pick (Slide) ===== -->
+    <section class="best" aria-roledescription="carousel" aria-label="베스트 고객 픽">
+      <div class="best__track" data-slider-track>
+        <div class="best__slide best__slide--serum" aria-label="1 / 5">
+          <!-- 레이어 1: 배경 텍스처 -->
+          <img decoding="async" class="best__bg" src="images/best/serum-bg.jpg" alt="" aria-hidden="true" />
+          <!-- 레이어 2: 왼쪽 패널 (우상단 라운드) -->
+          <div class="best__panel best__panel--side" aria-hidden="true">
+            <img decoding="async" src="images/best/serum-panel.jpg" alt="" />
+          </div>
+          <!-- 레이어 3: 메인 패널 (좌상단 라운드) + 문구 가독성용 그라디언트(::before/::after) -->
+          <div class="best__panel best__panel--main">
+            <img decoding="async" class="best__photo" src="images/best/serum-photo.jpg" alt="Best Customer Pick – 다이브인 저분자 히알루론산 세럼" />
+          </div>
+          <div class="best__copy best__copy--light">
+            <h2 class="best__title">Best<br />Customer Pick</h2>
+            <p class="best__desc">밑바탕부터 달라지는 피부, 겉부터 속까지 수분 충전 <br />다이브인 저분자 히알루론산 세럼</p>
+          </div>
+        </div>
+        <div class="best__slide best__slide--cream" aria-label="2 / 5">
+          <!-- 레이어 1: 배경 텍스처 -->
+          <img decoding="async" class="best__bg" src="images/best/cream-bg.jpg" alt="" aria-hidden="true" />
+          <!-- 레이어 2: 왼쪽 패널 (우상단 라운드) -->
+          <div class="best__panel best__panel--side" aria-hidden="true">
+            <img decoding="async" src="images/best/cream-panel.jpg" alt="" />
+          </div>
+          <!-- 레이어 3: 메인 패널 (좌상단 라운드) + 문구 가독성용 그라디언트(::before/::after) -->
+          <div class="best__panel best__panel--main">
+            <img decoding="async" class="best__photo" src="images/best/cream-photo.jpg" alt="Best Customer Pick – 다이브인 수딩 크림" />
+          </div>
+          <div class="best__copy best__copy--blue">
+            <h2 class="best__title">Best<br />Customer Pick</h2>
+            <p class="best__desc">바르는 순간 수분 가득 열감진정까지 <br />잡은 수딩 크림</p>
+          </div>
+        </div>
+        <div class="best__slide best__slide--mist" aria-label="3 / 5">
+          <!-- 레이어 1: 배경 텍스처 -->
+          <img decoding="async" class="best__bg" src="images/best/mist-bg.jpg" alt="" aria-hidden="true" />
+          <!-- 레이어 2: 왼쪽 패널 (우상단 라운드) -->
+          <div class="best__panel best__panel--side" aria-hidden="true">
+            <img decoding="async" src="images/best/mist-panel.jpg" alt="" />
+          </div>
+          <!-- 레이어 3: 메인 패널 (좌상단 라운드) + 문구 가독성용 그라디언트(::before/::after) -->
+          <div class="best__panel best__panel--main">
+            <img decoding="async" class="best__photo" src="images/best/mist-photo.jpg" alt="Best Customer Pick – 다이브인 글로우 미스트" />
+          </div>
+          <div class="best__copy best__copy--blue">
+            <h2 class="best__title">Best<br />Customer Pick</h2>
+            <p class="best__desc">가볍게 올라 속수분을 채우는 <br />촉촉 오로라 광채 미스트</p>
+          </div>
+        </div>
+        <div class="best__slide best__slide--lip" aria-label="4 / 5">
+          <!-- 레이어 1: 배경 텍스처 -->
+          <img decoding="async" class="best__bg" src="images/best/lip-bg.jpg" alt="" aria-hidden="true" />
+          <!-- 레이어 2: 왼쪽 패널 (우상단 라운드) -->
+          <div class="best__panel best__panel--side" aria-hidden="true">
+            <img decoding="async" src="images/best/lip-panel.jpg" alt="" />
+          </div>
+          <!-- 레이어 3: 메인 패널 (좌상단 라운드) + 문구 가독성용 그라디언트(::before/::after) -->
+          <div class="best__panel best__panel--main">
+            <img decoding="async" class="best__photo" src="images/best/lip-photo.jpg" alt="Best Customer Pick – 셀메이징 립 에센스" />
+          </div>
+          <div class="best__copy best__copy--light">
+            <h2 class="best__title">Best<br />Customer Pick</h2>
+            <p class="best__desc">탱글하게 채우는 볼륨 탄력 립 케어 <br />탱글 볼륨 립 에센스</p>
+          </div>
+        </div>
+        <div class="best__slide best__slide--solid" aria-label="5 / 5">
+          <!-- 레이어 1: 배경 텍스처 -->
+          <img decoding="async" class="best__bg" src="images/best/solid-bg.jpg" alt="" aria-hidden="true" />
+          <!-- 레이어 2: 왼쪽 패널 (우상단 라운드) -->
+          <div class="best__panel best__panel--side" aria-hidden="true">
+            <img decoding="async" src="images/best/solid-panel.jpg" alt="" />
+          </div>
+          <!-- 레이어 3: 메인 패널 (좌상단 라운드) + 문구 가독성용 그라디언트(::before/::after) -->
+          <div class="best__panel best__panel--main">
+            <img decoding="async" class="best__photo" src="images/best/solid-photo.jpg" alt="Best Customer Pick – 솔리드인 립 에센스" />
+            <img decoding="async" class="best__photo-blur" src="images/best/solid-photo.jpg" alt="" aria-hidden="true" />
+          </div>
+          <div class="best__copy best__copy--dark">
+            <h2 class="best__title">Best<br />Customer Pick</h2>
+            <p class="best__desc">각질 없이 편안한 입술을 위해 <br />보습 밀착 립 에센스</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 진행 막대 + 좌우 버튼 (시안 위치 그대로) -->
+      <div class="best__controls">
+        <span class="best__progress" aria-hidden="true"><i></i></span>
+        <button class="best__arrow best__arrow--prev" aria-label="이전 제품">
+          <svg viewBox="0 0 14 24"><path d="M12 2 2 12l10 10" /></svg>
+        </button>
+        <button class="best__arrow best__arrow--next" aria-label="다음 제품">
+          <svg viewBox="0 0 14 24"><path d="m2 2 10 10L2 22" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== New Item ===== -->
+    <section class="newitem" aria-label="신제품">
+      <!-- 배경: 갤러리 첫 카드가 바뀔 때마다 같은 상품 배경으로 크로스페이드 -->
+      <div class="newitem__bgs" aria-hidden="true">
+        <span class="newitem__scene is-active" data-item="0" style="background-image:url(images/new/bg.jpg)"></span>
+        <span class="newitem__scene" data-item="1" style="background-image:url(images/new/bg2.jpg)"></span>
+        <span class="newitem__scene" data-item="2" style="background-image:url(images/new/bg3.jpg)"></span>
+      </div>
+
+      <!-- 상품 정보: 배경과 함께 교체 -->
+      <div class="newitem__info is-active" data-item="0">
+        <p class="newitem__label reveal">NEW Item</p>
+        <h2 class="newitem__name reveal reveal--d1">셀메이징 저분자 콜라겐<br />모공 탄력 마스크 25ml 10매</h2>
+        <p class="newitem__desc reveal reveal--d2">
+          저분자 콜라겐으로 완성하는 매끈한 탄력 케어<br />
+          늘어진 모공부터 부족해진 피부 탄력까지 한 번에!<br />
+          촉촉한 에센스가 피부에 밀착되어 수분과 영양을 가득<br />
+          채워주고 매일 더 탄탄하고 매끄러운 피부로 가꿔보세요
+        </p>
+        <p class="newitem__price reveal reveal--d3">
+          <span class="newitem__sale">50%</span>
+          <strong>15,000원</strong>
+          <del>30,000원</del>
+        </p>
+      </div>
+      <div class="newitem__info" data-item="1" aria-hidden="true">
+        <p class="newitem__label reveal">NEW Item</p>
+        <h2 class="newitem__name reveal reveal--d1">셀메이징 저분자 콜라겐 볼륨<br />립 에센스 11ml (2개묶음)</h2>
+        <p class="newitem__desc reveal reveal--d2">
+          저분자 콜라겐으로 채우는 탱글한 입술 볼륨<br />
+          건조하고 얇아진 입술에 촉촉한 탄력을 더해<br />
+          바를수록 매끄럽고 생기 있는 입술로<br />
+          매일 가볍게 케어해 보세요
+        </p>
+        <p class="newitem__price reveal reveal--d3">
+          <span class="newitem__sale">10%</span>
+          <strong>14,400원</strong>
+          <del>16,000원</del>
+        </p>
+      </div>
+      <div class="newitem__info" data-item="2" aria-hidden="true">
+        <p class="newitem__label reveal">NEW Item</p>
+        <h2 class="newitem__name reveal reveal--d1">셀메이징 비타 C 브라이트닝<br />흔적 토닝 패드 70매</h2>
+        <p class="newitem__desc reveal reveal--d2">
+          비타민 C 5 콤플렉스로 완성하는 맑은 피부 톤<br />
+          남아 있는 흔적과 칙칙함을 한 번에 정돈하고<br />
+          도톰한 패드가 피부결을 부드럽게 다듬어<br />
+          매일 더 환하고 균일한 피부로 가꿔보세요
+        </p>
+        <p class="newitem__price reveal reveal--d3">
+          <span class="newitem__sale">20%</span>
+          <strong>18,400원</strong>
+          <del>23,000원</del>
+        </p>
+      </div>
+
+      <!-- 제품 카드 갤러리 (자동으로 한 칸씩 흐르며 순환, 드래그 가능) -->
+      <div class="newitem__gallery reveal reveal--d1">
+        <ul class="newitem__track">
+          <li class="newitem__card">
+            <a href="#"><span class="newitem__bg" style="background-image:url(images/new/item1-bg.jpg)"></span><img decoding="async" class="newitem__product" src="images/new/item1-product.png" alt="셀메이징 저분자 콜라겐 모공 탄력 마스크" /></a>
+          </li>
+          <li class="newitem__card">
+            <a href="#"><span class="newitem__bg" style="background-image:url(images/new/item2-bg.jpg)"></span><img decoding="async" class="newitem__product" src="images/new/item2-product.png" alt="셀메이징 립 에센스" /></a>
+          </li>
+          <li class="newitem__card">
+            <a href="#"><span class="newitem__bg" style="background-image:url(images/new/item3-bg.jpg)"></span><img decoding="async" class="newitem__product" src="images/new/item3-product.png" alt="셀메이징 브라이트닝 스팟 토닝 패드" /></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Product Line-up =====
+         호버: 칸이 반투명 유리처럼 밝아지고, 라인 이름은 위로 작게 올라가며 키워드가 나타남
+         클릭: 라인별 무드 화면 (다음 단계에서 구현) -->
+    <section class="lineup" aria-label="제품 라인업">
+      <ul class="lineup__list">
+        <li>
+          <button class="lineup__item" data-line="dive-in" data-keyword="deep hydration">
+            <span class="lineup__name">Dive-In</span>
+            <span class="lineup__keyword">deep hydration</span>
+          </button>
+        </li>
+        <li>
+          <button class="lineup__item" data-line="balanceful" data-keyword="skin calming">
+            <span class="lineup__name">Balanceful</span>
+            <span class="lineup__keyword">skin calming</span>
+          </button>
+        </li>
+        <li>
+          <button class="lineup__item" data-line="solid-in" data-keyword="high moisturizing">
+            <span class="lineup__name">Solid-In</span>
+            <span class="lineup__keyword">high moisturizing</span>
+          </button>
+        </li>
+        <li>
+          <button class="lineup__item" data-line="cellmazing" data-keyword="firming vitality">
+            <span class="lineup__name">Cellmazing</span>
+            <span class="lineup__keyword">firming vitality</span>
+          </button>
+        </li>
+        <li>
+          <button class="lineup__item" data-line="for-men" data-keyword="fresh soothing">
+            <span class="lineup__name">For Men</span>
+            <span class="lineup__keyword">fresh soothing</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- 라인별 무드 화면 (칸 클릭 시 열림 / 화면 클릭·ESC로 닫힘)
+           TODO: 나머지 라인 무드 화면은 시안 받으면 추가 -->
+      <div class="lineup__mood lineup__mood--dive-in" data-line="dive-in" role="dialog" aria-label="Dive-In 라인" aria-hidden="true">
+        <!-- 배경 영상: 원본 질감 이미지를 바탕으로 물줄기·물결이 움직이도록 제작 -->
+        <video class="lineup__texture lineup__texture--video" src="images/line/dive-in.mp4" poster="images/line/dive-in.jpg"
+               muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <h3 class="lineup__mood-title">Dive-In</h3>
+        <p class="lineup__mood-desc">수분을 깊이 채우는 맑고 촉촉한 케어</p>
+      </div>
+      <div class="lineup__mood lineup__mood--balanceful" data-line="balanceful" role="dialog" aria-label="Balanceful 라인" aria-hidden="true">
+        <!-- 배경 영상: 무드 화면이 열릴 때 재생 -->
+        <video class="lineup__texture lineup__texture--video" src="images/line/balanceful.mp4" poster="images/line/balanceful.jpg"
+               muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <h3 class="lineup__mood-title">Balanceful</h3>
+        <p class="lineup__mood-desc">민감해진 피부를 편안하게 다독이는 진정 케어</p>
+      </div>
+      <div class="lineup__mood lineup__mood--cellmazing" data-line="cellmazing" role="dialog" aria-label="Cellmazing 라인" aria-hidden="true">
+        <video class="lineup__texture lineup__texture--video" src="images/line/cellmazing.mp4" poster="images/line/cellmazing.jpg"
+               muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <h3 class="lineup__mood-title">Cellmazing</h3>
+        <p class="lineup__mood-desc">피부 본연의 탄탄한 빛을 깨우는 탄력 케어</p>
+      </div>
+      <div class="lineup__mood lineup__mood--solid-in" data-line="solid-in" role="dialog" aria-label="Solid-In 라인" aria-hidden="true">
+        <video class="lineup__texture lineup__texture--video" src="images/line/solid-in.mp4" poster="images/line/solid-in.jpg"
+               muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <h3 class="lineup__mood-title">Solid-In</h3>
+        <p class="lineup__mood-desc">메마른 피부에 깊은 보습을 더하는 집중 케어</p>
+      </div>
+      <div class="lineup__mood lineup__mood--for-men" data-line="for-men" role="dialog" aria-label="For Men 라인" aria-hidden="true">
+        <video class="lineup__texture lineup__texture--video" src="images/line/for-men.mp4" poster="images/line/for-men.jpg"
+               muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <h3 class="lineup__mood-title">For Men</h3>
+        <p class="lineup__mood-desc">남성 피부에 필요한 수분과 활력을 담은 데일리 케어</p>
+      </div>
+    </section>
+
+    <!-- ===== Skin Care ===== -->
+    <section class="skincare" aria-label="스킨케어">
+      <div class="skincare__head">
+        <h2 class="skincare__title reveal">Skin Care</h2>
+        <p class="skincare__sub reveal reveal--d1">토리든의 다양한 스킨케어 제품을 확인해보세요</p>
+      </div>
+
+      <div class="skincare__nav reveal reveal--d2">
+        <div class="skincare__tabs" role="tablist" aria-label="스킨케어 카테고리">
+          <button role="tab" class="skincare__tab is-active" aria-selected="true" data-label="클렌징">클렌징</button>
+          <button role="tab" class="skincare__tab" aria-selected="false" data-label="토너/스킨">토너/스킨</button>
+          <button role="tab" class="skincare__tab" aria-selected="false" data-label="에센스/세럼">에센스/세럼</button>
+          <button role="tab" class="skincare__tab" aria-selected="false" data-label="크림/로션">크림/로션</button>
+          <button role="tab" class="skincare__tab" aria-selected="false" data-label="선케어">선케어</button>
+          <button role="tab" class="skincare__tab" aria-selected="false" data-label="마스크">마스크</button>
+          <button role="tab" class="skincare__tab" aria-selected="false" data-label="립케어">립케어</button>
+        </div>
+        <a href="#" class="skincare__more">view more</a>
+      </div>
+
+      <!-- 탭별 제품 목록: 아래 template(data-tab = 탭 순서, 0부터)을 추가하면 자동 연결 -->
+      <ul class="skincare__list" role="tabpanel">
+          <li class="skincare__item">
+            <a href="#"><img src="images/skincare/cleansing1.jpg" alt="다이브인 저분자 히알루론산 클렌징 폼" loading="lazy" /></a>
+          </li>
+          <li class="skincare__item">
+            <a href="#"><img src="images/skincare/cleansing2.jpg" alt="다이브인 필링 젤" loading="lazy" /></a>
+          </li>
+          <li class="skincare__item">
+            <a href="#"><img src="images/skincare/cleansing3.jpg" alt="다이브인 클렌징 밀크 마일드" loading="lazy" /></a>
+          </li>
+      </ul>
+      <template class="skincare__set" data-tab="0">
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/cleansing1.jpg" alt="다이브인 저분자 히알루론산 클렌징 폼" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/cleansing2.jpg" alt="다이브인 필링 젤" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/cleansing3.jpg" alt="다이브인 클렌징 밀크 마일드" /></a></li>
+      </template>
+      <template class="skincare__set" data-tab="1">
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/toner1.jpg" alt="다이브인 저분자 히알루론산 토너" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/toner2.jpg" alt="다이브인 인텐시브 토너" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/toner3.jpg" alt="다이브인 스킨 부스터" /></a></li>
+      </template>
+      <template class="skincare__set" data-tab="2">
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/serum1.jpg" alt="다이브인 저분자 히알루론산 세럼" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/serum2.jpg" alt="밸런스풀 시카 컨트롤 세럼" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/serum3.jpg" alt="셀메이징 모공 퍼펙팅 앰플" /></a></li>
+      </template>
+      <template class="skincare__set" data-tab="3">
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/cream1.jpg" alt="다이브인 저분자 히알루론산 수딩 크림 (튜브)" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/cream2.jpg" alt="다이브인 인텐시브 크림" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/cream3.jpg" alt="다이브인 저분자 히알루론산 수딩 크림" /></a></li>
+      </template>
+      <template class="skincare__set" data-tab="4">
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/sun1.jpg" alt="다이브인 마일드 선크림" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/sun2.jpg" alt="다이브인 모이스처 선크림" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/sun3.jpg" alt="다이브인 수딩 선스틱" /></a></li>
+      </template>
+      <template class="skincare__set" data-tab="5">
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/mask1.jpg" alt="다이브인 저분자 히알루론산 마스크" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/mask2.jpg" alt="밸런스풀 시카 마스크" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/mask3.jpg" alt="셀메이징 퍼밍 패치" /></a></li>
+      </template>
+      <template class="skincare__set" data-tab="6">
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/lip1.jpg" alt="다이브인 립 슬리핑 마스크" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/lip2.jpg" alt="셀메이징 콜라겐 립 에센스" /></a></li>
+          <li class="skincare__item"><a href="#"><img loading="lazy" decoding="async" src="images/skincare/lip3.jpg" alt="솔리드인 세라마이드 립 에센스" /></a></li>
+      </template>
+
+      <figure class="skincare__visual reveal reveal--d1">
+        <img src="images/skincare/model.jpg" alt="토리든 스킨케어 모델" loading="lazy" />
+      </figure>
+    </section>
+
+    <!-- ===== Care by Skin Concern =====
+         스크롤하면 화면이 고정된 채 Hydration → Calming → Barrier 순으로
+         배경 컬러와 텍스처 카드가 단계별로 바뀜 -->
+    <section class="concern" aria-label="피부 고민별 케어" data-step="0">
+      <div class="concern__stage">
+        <div class="concern__bgs" aria-hidden="true">
+          <div class="concern__bg concern__bg--hydration is-active"></div>
+          <div class="concern__bg concern__bg--calming"></div>
+          <div class="concern__bg concern__bg--barrier"></div>
+        </div>
+        <div class="concern__inner">
+          <h2 class="concern__title reveal">Care by<br />Skin Concern</h2>
+          <div class="concern__cards">
+            <div class="concern__card concern__card--hydration is-active">
+              <video class="concern__video" src="images/concern/hydration.mp4" poster="images/concern/hydration.jpg" muted loop playsinline autoplay preload="auto" aria-label="Hydration 텍스처"></video>
+              <span class="concern__label">Hydration</span>
+            </div>
+            <div class="concern__card concern__card--calming">
+              <video class="concern__video" src="images/concern/calming.mp4" poster="images/concern/calming.jpg" muted loop playsinline autoplay preload="auto" aria-label="Calming 텍스처"></video>
+              <span class="concern__label">Calming</span>
+            </div>
+            <div class="concern__card concern__card--barrier">
+              <video class="concern__video" src="images/concern/barrier.mp4" poster="images/concern/barrier.jpg" muted loop playsinline autoplay preload="auto" aria-label="Barrier 텍스처"></video>
+              <span class="concern__label">Barrier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Promotion Banner ===== -->
+    <section class="promo" aria-label="프로모션">
+      <a href="#" class="promo__banner reveal">
+        <span class="promo__bg" aria-hidden="true"></span>
+        <span class="promo__text">
+          <span class="promo__sub">예민한 피부도 안심 차단!</span>
+          <strong class="promo__name"><span>다이브인 무기자차</span> <span>마일드 선크림</span></strong>
+        </span>
+      </a>
+    </section>
+
+    <!-- ===== Event (Slide) ===== -->
+    <section class="event" aria-roledescription="carousel" aria-label="이벤트">
+      <div class="event__track">
+        <div class="event__slide" aria-label="1 / 3">
+          <div class="event__photo"><img src="images/event/model1.jpg" alt="모델 화보" loading="lazy" /></div>
+          <div class="event__product">
+            <img src="images/event/soothing.jpg" alt="다이브인 수딩 크림" loading="lazy" />
+            <div class="event__text">
+              <p class="event__eyebrow">Torriden Promotion</p>
+              <h3 class="event__title">지금 진행중인 특별 이벤트</h3>
+              <p class="event__desc">다양한 혜택과 함께<br />토리든을 경험해보세요</p>
+              <a href="#" class="event__more">View More <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="event__slide" aria-label="2 / 3">
+          <div class="event__photo"><img src="images/event/hand.jpg" alt="텍스처를 바르는 손" loading="lazy" /></div>
+          <div class="event__product">
+            <img src="images/event/holiday.jpg" alt="홀리데이 원더 팝 듀오" loading="lazy" />
+            <div class="event__text">
+              <p class="event__eyebrow">Official Store Exclusive</p>
+              <h3 class="event__title">오늘만 만나는 특별 혜택</h3>
+              <p class="event__desc">토리든 베스트 제품을<br />지금 가장 좋은가격으로</p>
+              <a href="#" class="event__more">View More <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="event__slide" aria-label="3 / 3">
+          <div class="event__photo"><img src="images/event/model2.jpg" alt="모델 화보" loading="lazy" /></div>
+          <div class="event__product">
+            <img src="images/event/set.jpg" alt="다이브인 수분 3종 세트" loading="lazy" />
+            <div class="event__text">
+              <p class="event__eyebrow">Dive-In Hydration Set</p>
+              <h3 class="event__title">다이브인 수분 3종 세트</h3>
+              <p class="event__desc">피부 겉부터 속까지<br />수분 밑바탕부터 달라지는 피부</p>
+              <a href="#" class="event__more">View More <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="event__dots" role="tablist">
+        <button role="tab" aria-label="1번 이벤트"></button>
+        <button role="tab" aria-label="2번 이벤트"></button>
+        <button role="tab" aria-label="3번 이벤트"></button>
+      </div>
+    </section>
+
+    <!-- ===== Brand Value =====
+         스크롤하면 화면이 고정된 채 4단계로 전환
+         ① YOUR SKIN IS OUR PLANET → ② 핵심 가치 카드 → ③ 가치 설명 공개 → ④ Conscious Beauty
+         (카드는 ②단계에서도 마우스를 올리면 설명이 보임) -->
+    <section class="brand" aria-label="브랜드 가치" data-step="0">
+      <div class="brand__stage">
+        <div class="brand__scene brand__scene--intro is-active">
+          <h2 class="brand__planet">YOUR SKIN IS OUR PLANET</h2>
+          <p class="brand__planet-desc">피부를 위한 선택이 환경을 위한 선택이 되도록,<br />토리든은 피부와 지구를 함께 생각합니다</p>
+        </div>
+
+        <div class="brand__scene brand__scene--values">
+          <ul class="brand__values">
+            <li class="brand__value" tabindex="0">
+              <img src="images/brand/simple.jpg" alt="" loading="lazy" />
+              <span class="brand__value-name">SIMPLE</span>
+              <p class="brand__value-desc">피부에 꼭 필요한<br />성분만을 담은</p>
+            </li>
+            <li class="brand__value" tabindex="0">
+              <img src="images/brand/together.jpg" alt="" loading="lazy" />
+              <span class="brand__value-name">TOGETHER</span>
+              <p class="brand__value-desc">피부, 사람, 환경이<br />함께 지속되는</p>
+            </li>
+            <li class="brand__value" tabindex="0">
+              <img src="images/brand/positive.jpg" alt="" loading="lazy" />
+              <span class="brand__value-name">POSITIVE</span>
+              <p class="brand__value-desc">피부에 긍정적인<br />변화를 만드는</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="brand__scene brand__scene--cycle">
+          <p class="brand__eyebrow">OUR CONSCIOUS BEAUTY</p>
+          <h3 class="brand__cycle-title">고객 · 환경 · 사회가 함께 만드는<br />Torriden Positive Cycle</h3>
+          <ul class="brand__photos">
+            <li><img src="images/brand/cycle1.jpg" alt="포지티브 웨이브 캠페인 팔찌" loading="lazy" /></li>
+            <li><img src="images/brand/cycle2.jpg" alt="재활용 공병 캠페인" loading="lazy" /></li>
+            <li><img src="images/brand/cycle3.jpg" alt="포지티브 웨이브 봉사 활동" loading="lazy" /></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== With Torriden ===== -->
+    <section class="with" aria-label="위드 토리든">
+      <h2 class="with__title reveal">With Torriden</h2>
+      <ul class="with__list">
+        <li class="with__item reveal reveal--d1">
+          <a href="#">
+            <span class="with__thumb"><img src="images/with/membership.jpg" alt="토리든 멤버십 라운지" loading="lazy" /></span>
+            <strong class="with__name">멤버십 토리든 회원 혜택</strong>
+            <span class="with__desc">토리든 공식몰 회원을 위한 다양한 온라인 혜택을 만나보세요 <i aria-hidden="true">→</i></span>
+          </a>
+        </li>
+        <li class="with__item reveal reveal--d2">
+          <a href="#">
+            <span class="with__thumb"><img src="images/with/dutyfree.jpg" alt="신세계 면세점 토리든 매장" loading="lazy" /></span>
+            <strong class="with__name">면세점 입점 안내</strong>
+            <span class="with__desc">토리든 제품을 이제 면세점에서도 만나보세요 <i aria-hidden="true">→</i></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Best Review ===== -->
+    <section class="review" aria-label="베스트 리뷰">
+      <figure class="review__visual reveal">
+        <img src="images/review/serum.jpg" alt="다이브인 저분자 히알루론산 세럼" loading="lazy" />
+      </figure>
+
+      <div class="review__body">
+        <div class="review__head reveal reveal--d1">
+          <h2 class="review__title">Best Review</h2>
+          <a href="#" class="review__all">리뷰 전체보기
+            <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6" /></svg>
+          </a>
+        </div>
+
+        <article class="review__card reveal reveal--d2">
+          <p class="review__stars" role="img" aria-label="별점 5점 만점에 5점"><svg viewBox="0 0 23 23" aria-hidden="true"><polygon points="11.50,1.30 13.95,8.83 21.87,8.83 15.46,13.49 17.91,21.02 11.50,16.36 5.09,21.02 7.54,13.49 1.13,8.83 9.05,8.83" /></svg><svg viewBox="0 0 23 23" aria-hidden="true"><polygon points="11.50,1.30 13.95,8.83 21.87,8.83 15.46,13.49 17.91,21.02 11.50,16.36 5.09,21.02 7.54,13.49 1.13,8.83 9.05,8.83" /></svg><svg viewBox="0 0 23 23" aria-hidden="true"><polygon points="11.50,1.30 13.95,8.83 21.87,8.83 15.46,13.49 17.91,21.02 11.50,16.36 5.09,21.02 7.54,13.49 1.13,8.83 9.05,8.83" /></svg><svg viewBox="0 0 23 23" aria-hidden="true"><polygon points="11.50,1.30 13.95,8.83 21.87,8.83 15.46,13.49 17.91,21.02 11.50,16.36 5.09,21.02 7.54,13.49 1.13,8.83 9.05,8.83" /></svg><svg viewBox="0 0 23 23" aria-hidden="true"><polygon points="11.50,1.30 13.95,8.83 21.87,8.83 15.46,13.49 17.91,21.02 11.50,16.36 5.09,21.02 7.54,13.49 1.13,8.83 9.05,8.83" /></svg></p>
+          <h3 class="review__headline"><mark>제대로 수분을 머금은</mark> 느낌!</h3>
+          <p class="review__text">
+            그동안 써본 세럼 중 유일하게 속보습이 무엇인지<br />
+            그 의미를 제대로 깨닫게 해준 리얼 '속보습' 세럼
+          </p>
+          <ul class="review__tags">
+            <li>#리얼속보습</li>
+            <li>#1등세럼</li>
+            <li>#속건조</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Customer Support ===== -->
+    <section class="support" aria-label="고객지원">
+      <div class="support__panel">
+        <h2 class="support__title reveal">Customer<br />Support</h2>
+
+        <!-- 탭: 누르면 해당 카테고리 카드만 강조 -->
+        <div class="support__tabs reveal reveal--d1" role="tablist" aria-label="고객지원 분류">
+          <button role="tab" class="is-active" aria-selected="true" data-filter="all">ALL</button>
+          <button role="tab" aria-selected="false" data-filter="notice">Notice</button>
+          <button role="tab" aria-selected="false" data-filter="faq">FAQ</button>
+          <button role="tab" aria-selected="false" data-filter="event">EVENT</button>
+          <button role="tab" aria-selected="false" data-filter="qna">1:1문의 / 상품문의</button>
+        </div>
+
+        <div class="support__cards">
+          <a href="#" class="support__card support__card--notice reveal" data-cat="notice" data-layout="default">
+            <span class="support__label">Notice</span>
+            <strong class="support__card-title">토리든 가품 피해 방지 안내</strong>
+            <p class="support__card-text">안녕하세요, 성분을 중심으로, 흡수까지 설계하는 스킨케어 <br />토리든입니다. 최근 고객 만족 센터로 제품의 가품 피해 관련 <br />문의가 증가하고 있습니다. 가품은 정식 제조 및 유통 경로를 <br />거치지 않은 제품으로 품질 및 안전성 문제가 발생할 수 있어 <br />각별한 주의가 필요합니다.</p>
+          </a>
+          <a href="#" class="support__card support__card--faq reveal reveal--d1" data-cat="faq" data-layout="default">
+            <span class="support__label">FAQ</span>
+            <strong class="support__card-title">제 피부 타입에 어떤 제품이 맞을까요?</strong>
+            <p class="support__card-text">같은 건성/지성/트러블 피부 타입을 가졌더라도 개개인의 <br />피부 컨디션에 따라 다를 수 있습니다. <br />1:1 문의게시판 또는 토리든 고객센터(1600-3584)로 <br />연락주시면 친절한 상담 도와드리겠습니다.</p>
+          </a>
+          <a href="#" class="support__card support__card--event reveal reveal--d2" data-cat="event" data-layout="event">
+            <span class="support__label">EVENT</span>
+            <strong class="support__card-title">같이 쓰면 딱 좋은<span aria-hidden="true">✨</span> 꿀 조합 SET</strong>
+            <span class="support__period">이벤트 기간: 03.17 ~ 03.31</span>
+            <p class="support__card-text">기획 세트 할인특가, MD추천 꿀 조합 구성 <br />구매 금액별 사은품 증정</p>
+          </a>
+          <a href="#" class="support__card support__card--qna reveal reveal--d3" data-cat="qna" data-layout="short">
+            <span class="support__label">1:1문의 / 상품문의</span>
+            <strong class="support__card-title">로그인 후 이용 가능합니다.</strong>
+            <p class="support__card-text">로그인 후 이용 가능합니다.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer__cs">
+      <h2 class="footer__head">CS Center</h2>
+      <a href="tel:16003584" class="footer__phone">1600-3584</a>
+      <p class="footer__hours">운영시간 : 10:00 ~ 17:00<br />점심시간 : 12:00 ~ 13:00<br />주말/공휴일 휴무</p>
+    </div>
+
+    <nav class="footer__menu" aria-label="고객 메뉴">
+      <div class="footer__col footer__col--order">
+        <h2 class="footer__head">Order Tracking</h2>
+        <a href="#">주문 내역</a>
+        <a href="#">배송 조회</a>
+      </div>
+      <div class="footer__col footer__col--qna">
+        <h2 class="footer__head">Q&amp;A</h2>
+        <a href="#">1:1 문의</a>
+        <a href="#">자주하는 질문</a>
+        <a href="#">공지사항</a>
+      </div>
+      <div class="footer__col footer__col--partner">
+        <h2 class="footer__head">Partnership</h2>
+        <a href="mailto:mkt@torriden.com">mkt@torriden.com</a>
+      </div>
+    </nav>
+
+    <address class="footer__info">
+      회사명 : 주식회사 토리든<br />
+      대표자 : 권인구, 이윤희 | 사업자등록번호: 760-86-00222<br />
+      대전 본사 : 대전 서구 도안북로93번길 10-3, 2층<br />
+      서울 지사 : 서울특별시 송파구 올림픽로 300, 26층<br />
+      개인정보관리책임자 : 권인구, 이윤희<br />
+      (C) 2024 Torriden. All Rights Reserved.
+    </address>
+
+    <a href="#" class="footer__logo"><img loading="lazy" decoding="async" src="images/logo.png" alt="Torriden" /></a>
+
+    <p class="footer__legal">
+      <a href="#">개인정보처리방침</a> | <a href="#">사업자정보확인</a> | <a href="#">이용약관</a>
+    </p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

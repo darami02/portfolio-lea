@@ -1,0 +1,2290 @@
+/* =========================================================
+   Torriden Redesign – Main Page
+   기준 시안 2576px → vw 환산 (px / 25.76)
+   ========================================================= */
+
+:root {
+  /* ── 컬러 컴포넌트 (R_A/R_color) ── */
+  --main:  #004f9e;   /* 메인 컬러 */
+  --s1:    #6ecff6;   /* 서브 1 */
+  --s2:    #a3e6df;   /* 서브 2 */
+  --s3:    #cde9f9;   /* 서브 3 */
+  --point: #b7c2c9;   /* 포인트 */
+  --a1:    #ffffff;   /* 무채색 1 · 화이트 */
+  --a2:    #e6e6e6;   /* 무채색 2 */
+  --a3:    #555555;   /* 무채색 3 */
+  --a4:    #000000;   /* 무채색 4 · 블랙 */
+  --bc:    #f8fcff;   /* 배경 */
+
+  /* ── 그리드 컴포넌트 (R_A/grid) · 콘텐츠 최대 폭 ── */
+  --grid_L: 1920px;
+  --grid_m: 1600px;
+  --grid_s: 1440px;
+
+  /* ── 간격 컴포넌트 (R_A/RA_spacing) · 1920 시안 px → vw ── */
+  --s5: 0.1042vw; /* 2px */
+  --s10: 0.2083vw; /* 4px */
+  --s15: 0.3125vw; /* 6px */
+  --s20: 0.4167vw; /* 8px */
+  --s25: 0.5208vw; /* 10px */
+  --s30: 0.625vw; /* 12px */
+  --s35: 0.7292vw; /* 14px */
+  --s40: 0.8333vw; /* 16px */
+  --s45: 1.0417vw; /* 20px */
+  --m5: 2.0833vw; /* 40px */
+
+  /* ── 폰트 크기 컴포넌트 (R_M/font) · 1920 시안 px → vw ── */
+  --fs_m_H1: 3.125vw; /* 60px */
+  --fs_m_H2: 1.875vw; /* 36px */
+  --fs_m_H3: 0.9375vw; /* 18px */
+  --fs_m_B1: 1.25vw;  /* 24px */
+  --fs_m_B2: 0.7292vw; /* 14px */
+  --fs_m_B3: 0.7292vw; /* 14px */
+  --fs_m_B4: 0.625vw; /* 12px */
+  --fs_m_en_H1: 3.75vw;  /* 72px */
+  --fs_m_en_H2: 3.125vw; /* 60px */
+
+  /* 예전 이름 호환 */
+  --sub1: var(--s3);
+  --sub2: var(--s1);
+
+  --ink: #111;
+  --ink-dark-theme: #2b3843;   /* 밝은 배너 위 헤더 글자색 */
+  --ease: cubic-bezier(.65, 0, .35, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Pretendard', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ===== Header ===== */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: 6.8vw;                  /* 175px */
+  padding: 0 5.4vw 0 5.25vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--a1);
+  transition: color .6s ease, background-color .4s ease, height .4s ease, box-shadow .4s ease;
+}
+.header[data-theme="dark"] { color: var(--ink-dark-theme); }
+/* 메인 배너 2번째(립): 모델 머리카락 위에 놓이는 BRAND·SHOP만 밝게 (a2)
+   스크롤 후·호버 시에는 원래 어두운 글자로 */
+.header[data-slide="1"]:not(.is-scrolled):not(:hover):not(:has(:focus-visible)) .header__nav a:nth-child(-n+2) {
+  color: var(--a2);
+  transition: color .4s ease;
+}
+
+/* 상단바에 마우스를 올리면(키보드 포커스 포함) 반투명 흰 배경 + 어두운 글자/로고
+   터치 기기는 탭 후 호버 상태가 남지 않도록 마우스 기기에서만 적용 */
+.header:has(:focus-visible) {
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+}
+.header:has(:focus-visible) .header__logo img { filter: brightness(0) invert(.2); }
+@media (hover: hover) {
+  .header:hover {
+    background: rgba(255, 255, 255, .72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--ink);
+  }
+  .header:hover .header__logo img { filter: brightness(0) invert(.2); }
+}
+
+/* 배너를 지나 스크롤되면 흰 배경 헤더로 */
+.header.is-scrolled {
+  height: 4.6vw;
+  /* 2섹션부터는 반투명 흰 배경 + 뒤가 살짝 흐리게 비침 */
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+}
+
+.header__logo {
+  display: block;
+  width: 8.23vw;                  /* 212px */
+}
+/* 로고 이미지(PNG)를 필터로 색 전환: 밝은 배너 위 = 흰색, 어두운 글자 테마 = 짙은 남색톤 */
+.header__logo img {
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+  transition: filter .6s ease;
+}
+.header[data-theme="dark"] .header__logo img { filter: brightness(0) invert(.2); }
+
+.header__nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3.35vw;                    /* 86px */
+}
+.header__nav a {
+  position: relative;
+  display: inline-grid;           /* 굵기가 바뀌어도 메뉴 간격이 흔들리지 않게 */
+  font-family: 'Pretendard', sans-serif;
+  font-size: 1.04vw;              /* 20px (1920 시안 · Pretendard Medium 20) */
+  font-weight: 500;
+  letter-spacing: -0.02em;        /* -2% */
+  line-height: normal;            /* Auto */
+  padding: .4vw 0;
+  transition: font-weight .2s ease;
+}
+/* 굵은 글자 폭만큼 자리를 미리 잡아 둠 (화면에는 안 보임) */
+.header__nav a::after {
+  content: attr(data-label);
+  font-weight: 600;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+/* 호버 시 밑줄 없이 두께만 600 */
+.header__nav a:hover,
+.header__nav a:focus-visible { font-weight: 600; }
+
+.header__util { display: flex; gap: 2.05vw; }
+.header__util a { display: block; width: 1.2vw; height: 1.2vw; }
+.header__util svg {
+  width: 100%; height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s ease;
+}
+.header__util a:hover svg { transform: translateY(-2px); }
+
+/* ===== Main Banner ===== */
+.banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 1275;      /* 시안 비율 (1920 → 950) */
+  /* 반응형: 화면(뷰포트)이 시안 비율보다 길면 화면 높이만큼 채워 다음 섹션이 보이지 않게.
+     단, 세로로 긴 화면(태블릿·모바일)에서 과하게 늘어나지 않도록 16:10(62.5vw, 1440x900·1920x1200 노트북 등)까지만 */
+  min-height: min(100vh, 62.5vw);
+  min-height: min(100svh, 62.5vw);
+  overflow: hidden;
+  background: #d9e6f2;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* 드래그 가능한 영역: 글자 선택·이미지 끌기 막고 손 모양 커서 */
+.header, .banner, .best, .newitem__gallery, .event { -webkit-user-select: none; user-select: none; }
+.banner img, .best img, .newitem__gallery img, .event img { -webkit-user-drag: none; }
+.banner, .best, .newitem__gallery, .event { cursor: grab; }
+.banner:active, .best:active, .newitem__gallery:active, .event:active { cursor: grabbing; }
+
+/* 슬라이더 공용 트랙 */
+[data-slider-track] {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+[data-slider-track].is-animating { transition: transform 1s var(--ease); }
+
+.banner__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.banner__slide > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transform: scale(1.06);
+  transition: transform 6s cubic-bezier(.2, .6, .3, 1);
+}
+/* 현재 슬라이드는 천천히 줌아웃 (켄번즈 효과) */
+.banner__slide.is-active > img { transform: scale(1); }
+
+/* ----- 메인 배너 문구 (기준 2576px) ----- */
+.banner__slide { position: relative; }
+.banner__copy { position: absolute; inset: 0; pointer-events: none; }
+.banner__copy > * {
+  position: absolute;
+  opacity: 0;
+  translate: 0 1.2vw;
+  transition: opacity 1s ease, translate 1.2s cubic-bezier(.2, .7, .3, 1);
+}
+.banner__slide.is-active .banner__copy > * { opacity: 1; translate: 0 0; }
+.banner__slide.is-active .banner__copy > :nth-child(1) { transition-delay: .5s; }
+.banner__slide.is-active .banner__copy > :nth-child(2) { transition-delay: .7s; }
+
+/* 1. Ollive-Young FESTA */
+/* FESTA: 왼쪽 #0B0D60 62% → 오른쪽 투명 (문구 영역을 더 진하게) */
+.banner__slide--festa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 13, 96, .62) 0%, rgba(11, 13, 96, .45) 30%, rgba(11, 13, 96, .12) 60%, rgba(11, 13, 96, 0) 85%);
+  pointer-events: none;
+}
+.banner__slide--festa .banner__copy { z-index: 1; }
+.banner__slide--festa .banner__year {
+  top: 37%; left: 7.85vw;
+  font-family: 'Noto Serif', serif;
+  font-size: 1.875vw;               /* 36px · SemiBold */
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  color: var(--s1);               /* R_color/s1 */
+}
+.banner__slide--festa .banner__title {
+  top: 39%; left: 7.2vw;
+  font-size: 4.79vw;                /* 92px */
+  line-height: 1.4;
+  letter-spacing: -0.011em;
+  color: var(--s3);               /* R_color/s3 */
+}
+/* Ollive-Young: Lora Medium Italic */
+.banner__slide--festa .banner__title em {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-weight: 500;
+}
+/* FESTA: Noto Serif SemiBold */
+.banner__slide--festa .banner__festa {
+  font-family: 'Noto Serif', serif;
+  font-weight: 600;
+}
+
+/* 2. NEW Cellmazing Lip Essence */
+.banner__slide--lip .banner__new {
+  top: 48.9%; left: 64.6vw;
+  font-family: 'Lora', serif;       /* SemiBold Italic 64 */
+  font-size: 3.33vw;
+  font-style: italic;
+  font-weight: 600;
+  line-height: normal;              /* Auto */
+  letter-spacing: -0.011em;
+  color: #f1a8b9;
+}
+.banner__slide--lip .banner__title {
+  top: 55.6%; left: 64.6vw;
+  font-family: 'Noto Serif Display', serif;   /* Display ExtraBold 80 */
+  font-size: 4.17vw;
+  font-weight: 800;
+  line-height: normal;              /* Auto */
+  letter-spacing: -0.011em;
+  color: #da5372;
+}
+
+/* 3. SOLI VILLAGE 로고 */
+.banner__soli-logo {
+  top: 22.75%; left: 67.1vw;
+  width: 24.67vw;                   /* 636px */
+  height: auto;
+  transform: rotate(0deg);
+}
+.banner__slide.is-active .banner__soli-logo { animation: soliPop 1.2s cubic-bezier(.3, 1.4, .5, 1) .5s both; }
+@keyframes soliPop {
+  from { opacity: 0; transform: scale(.85) rotate(-4deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===== Best Customer Pick =====
+   기준 시안 3840px → vw 환산 (px / 38.4) */
+.best {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3840 / 1900;
+  overflow: hidden;
+  background: #cfe6f6;
+  touch-action: pan-y;
+  user-select: none;
+}
+.best__slide { flex: 0 0 100%; height: 100%; }
+/* 슬라이드 문구 (기준 시안 3840px → px / 38.4) */
+.best__slide { position: relative; }
+.best__copy { position: absolute; left: 22.2vw; top: 39.6%; z-index: 3; pointer-events: none; }   /* 패널·그라디언트 레이어 위 */
+.best__title {
+  font-family: 'Noto Serif Display', serif;   /* Display Bold 72 */
+  font-size: 3.75vw;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.011em;
+}
+.best__desc {
+  margin-top: 4.2vw;
+  font-family: 'Pretendard', sans-serif;      /* Medium 26 */
+  font-size: 1.354vw;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: -0.02em;
+}
+.best__copy--light { color: var(--a1); }
+.best__copy--blue  { color: var(--main); }   /* R_color/main */
+.best__copy--dark  { color: var(--a4); }
+.best__copy > * { opacity: 0; translate: 0 1vw; transition: opacity .8s ease, translate 1s cubic-bezier(.2,.7,.3,1); }
+.best__slide.is-active .best__copy > * { opacity: 1; translate: 0 0; }
+.best__slide.is-active .best__title { transition-delay: .45s; }
+.best__slide.is-active .best__desc  { transition-delay: .65s; }
+
+/* ── 슬라이드 레이어 구조 (Figma 프레임과 동일) ──
+   1) .best__bg            배경 텍스처 (전체)
+   2) .best__panel--side   왼쪽 패널 · 우상단 라운드
+   3) .best__panel--main   메인 패널 · 좌상단 라운드 · 제품 사진 + 가독성 그라디언트
+   좌표: Figma 1920 기준 px ÷ 19.2 = vw */
+.best__slide { overflow: hidden; }
+.best__slide img { display: block; pointer-events: none; -webkit-user-drag: none; }
+.best__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.best__panel {
+  position: absolute;
+  bottom: 0;
+  overflow: hidden;
+}
+.best__panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.best__panel--side {             /* x 1 · y 144 · 633 × 806 · 우상단 r500 */
+  left: 0.05vw;
+  top: 7.5vw;
+  width: 32.97vw;
+  border-top-right-radius: 26.04vw;
+}
+.best__panel--main {             /* x 205 · y 105 · 오른쪽 끝까지 · 좌상단 r560 */
+  left: 10.68vw;
+  top: 5.47vw;
+  right: 0;
+  border-top-left-radius: 29.17vw;
+}
+/* 메인 패널 위 그라디언트 레이어 (::before 가로 / ::after 세로) */
+.best__panel--main::before,
+.best__panel--main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.best__slide--mist .best__panel--main::before {      /* 밝은 하늘빛: 파란 문구 가독성 */
+  background: linear-gradient(90deg, rgba(240, 248, 255, .78) 0%, rgba(240, 248, 255, .6) 21.5%, rgba(240, 248, 255, 0) 53.7%);
+}
+.best__slide--lip .best__panel--main::before {       /* 진한 로즈: 흰 문구 가독성 */
+  background: linear-gradient(90deg, rgba(200, 70, 110, .55) 0%, rgba(200, 70, 110, .38) 24.9%, rgba(200, 70, 110, 0) 55.4%);
+}
+.best__slide--solid .best__panel--main::before {     /* 연노랑 막: 뒤 튜브 글자를 눌러 줌 */
+  background: linear-gradient(90deg, rgba(248, 225, 150, .5) 0%, rgba(248, 225, 150, .38) 26.2%, rgba(248, 225, 150, 0) 58.3%);
+}
+.best__slide--solid .best__panel--main::after {      /* 아래로 갈수록 진한 노랑 */
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(240, 190, 60, 0) 26.9%, rgba(240, 190, 60, .09) 50%, rgba(240, 190, 60, .17) 62.5%,
+              rgba(240, 190, 60, .24) 75%, rgba(240, 190, 60, .33) 87.5%, rgba(240, 190, 60, .42) 100%);
+}
+/* 솔리드인: 같은 사진을 흐리게 겹쳐 문구 쪽만 보이게 (오른쪽으로 갈수록 원본 선명도) */
+.best__panel img.best__photo-blur {
+  filter: blur(0.18vw);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .8) 29.2%, transparent 58.3%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .8) 29.2%, transparent 58.3%);
+}
+
+/* 슬라이드 진입 연출: 왼쪽 패널이 밀려 들어오고, 제품 사진은 살짝 줌아웃 */
+.best__panel--side {
+  transform: translateX(-4vw);
+  opacity: 0;
+  transition: transform 1.1s cubic-bezier(.2, .7, .3, 1) .1s, opacity .8s ease .1s;
+}
+.best__photo, .best__photo-blur {
+  transform: scale(1.06);
+  transition: transform 1.8s cubic-bezier(.2, .7, .3, 1);
+}
+.best__slide.is-active .best__panel--side { transform: none; opacity: 1; }
+.best__slide.is-active .best__photo,
+.best__slide.is-active .best__photo-blur { transform: none; }
+/* 복제→원본 순간이동 시 연출 생략 */
+.best__slide.is-instant *, .best__slide.is-instant *::before, .best__slide.is-instant *::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .best__panel--side, .best__photo, .best__photo-blur { transition: none; transform: none; opacity: 1; }
+}
+
+
+.best__controls {
+  position: absolute;
+  left: 22.4vw;             /* 860px */
+  bottom: 3.07vw;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  color: var(--a1);
+}
+.best__progress {
+  position: relative;
+  display: block;
+  width: 9.375vw;           /* 360px */
+  height: 0.16vw;           /* 6px */
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .4);
+  overflow: hidden;
+}
+.best__progress i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 20%;
+  border-radius: inherit;
+  background: var(--a1);
+  transition: width 1s var(--ease);
+}
+.best__arrow {
+  display: grid;
+  place-items: center;
+  width: 1.6vw;
+  height: 1.6vw;
+  color: inherit;
+}
+.best__arrow--prev { margin-left: 0.7vw; }
+.best__arrow--next { margin-left: 0.05vw; }
+.best__arrow svg {
+  width: 0.36vw;
+  height: 0.62vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  transition: transform .3s ease;
+}
+.best__arrow--prev:hover svg { transform: translateX(-3px); }
+.best__arrow--next:hover svg { transform: translateX(3px); }
+
+/* ===== New Item =====
+   기준 시안 2576px → vw 환산 (px / 25.76) */
+.newitem {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 1073;
+  overflow: hidden;
+  background: #7f7679;
+  color: var(--a1);
+}
+
+/* 배경 3장 겹쳐 두고 활성 상품만 보이게 (크로스페이드 + 살짝 줌) */
+.newitem__bgs { position: absolute; inset: 0; }
+.newitem__scene {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.1s var(--ease), transform 1.6s var(--ease);
+}
+.newitem__scene.is-active { opacity: 1; transform: none; }
+
+.newitem__info {
+  position: absolute;
+  top: 11.35vw;
+  left: 8.85vw;               /* 228px */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1vw);
+  transition: opacity .6s ease, transform .8s var(--ease), visibility 0s .8s;
+  pointer-events: none;
+}
+/* 활성 상품 정보: 배경보다 조금 늦게 떠오름 */
+.newitem__info.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .8s ease .25s, transform 1s var(--ease) .25s, visibility 0s;
+  pointer-events: auto;
+}
+.newitem__label {              /* Noto Serif Display Medium 24 · Auto · 0% */
+  font-family: 'Noto Serif Display', serif;
+  font-size: 1.25vw;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--a1);
+}
+.newitem__name {               /* Pretendard Bold 42 · 150% · -2% */
+  margin-top: 0.7vw;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 2.1875vw;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--a1);
+}
+.newitem__desc {               /* Pretendard SemiBold 16 · Auto · -2% · 줄 사이 6px */
+  margin-top: 2.05vw;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.833vw;
+  font-weight: 600;
+  line-height: calc(1.2em + 0.3125vw);
+  letter-spacing: -0.02em;
+  color: var(--a2);
+}
+.newitem__price {
+  margin-top: 1.35vw;
+  display: flex;
+  align-items: center;
+  gap: 0.55vw;
+  font-family: 'Pretendard', sans-serif;
+}
+.newitem__sale {               /* 배지: 패딩 6×4 · 라운드 3 · #E33D57 / Bold 18 */
+  display: inline-block;
+  padding: 0.208vw 0.3125vw;
+  border-radius: 0.156vw;
+  background: #e33d57;
+  font-size: 0.9375vw;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: var(--a1);
+}
+.newitem__price strong {       /* Bold 26 · Auto · -2% */
+  margin-left: 0.1vw;
+  font-size: 1.354vw;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: var(--a1);
+}
+.newitem__price del {          /* Medium 18 · Auto · -2% · #9C9C9C */
+  font-size: 0.9375vw;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: #9c9c9c;
+}
+
+/* 제품 카드 갤러리 (오른쪽 끝은 화면 밖으로 이어짐) */
+.newitem__gallery {
+  position: absolute;
+  top: 6.91vw;                /* 178px */
+  left: 43.79vw;              /* 1128px */
+  right: 0;
+  height: 27.56vw;            /* 710px */
+  overflow: hidden;           /* 왼쪽으로 빠지는 카드는 갤러리 시작선에서 잘림 */
+  touch-action: pan-y;
+  user-select: none;
+}
+.newitem__track {
+  --step: 24.19vw;            /* 카드 577px + 간격 46px */
+  display: flex;
+  gap: 1.79vw;                /* 46px */
+  height: 100%;
+  list-style: none;
+  will-change: transform;
+}
+.newitem__track.is-animating { transition: transform 1s var(--ease); }
+.newitem__card {
+  flex: 0 0 22.4vw;           /* 577px */
+  height: 100%;
+  overflow: hidden;
+}
+.newitem__card a { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+/* 카드 = 텍스처 배경 + 제품 컷(투명 PNG) 두 겹 → 호버 시 텍스처는 확대, 제품은 살짝 떠오름 */
+.newitem__card a { position: relative; overflow: hidden; }
+.newitem__bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transition: transform 1s cubic-bezier(.2, .7, .3, 1);
+}
+.newitem__card:hover .newitem__bg { transform: scale(1.08); }
+.newitem__card .newitem__product { position: relative; }
+.newitem__card:hover .newitem__product { transform: translateY(-2.5%) scale(1.02); }
+.newitem__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform .8s cubic-bezier(.2, .7, .3, 1);
+}
+.newitem__card:hover img { transform: scale(1.05); }
+
+/* ===== Product Line-up =====
+   기준 시안 2576px → vw 환산 (px / 25.76) */
+.lineup {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 1275;
+  overflow: hidden;
+  background: #6cbff0 url("../images/line/bg.jpg") center / cover no-repeat;
+}
+.lineup__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 100%;
+  list-style: none;
+}
+.lineup__item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  color: var(--main);
+}
+/* 호버 시 덮이는 유리 패널 */
+.lineup__item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Figma Glass: 흰색 15% + 유리 효과(빛 0° · 강도 80%) */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 38%),   /* 위에서 들어오는 빛 */
+    rgba(255, 255, 255, .15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) brightness(1.03);
+  backdrop-filter: blur(14px) saturate(1.2) brightness(1.03);
+  /* 테두리 라인 없음 */       /* 가장자리 굴절광 */
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.lineup__name,
+.lineup__keyword {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform .7s cubic-bezier(.2, .7, .3, 1), opacity .5s ease,
+              font-size .7s cubic-bezier(.2, .7, .3, 1), color .5s ease;
+}
+.lineup__name {               /* Lora Medium 36 · Auto · -1.1% · main */
+  font-family: 'Lora', serif;
+  font-size: 1.875vw;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+  color: var(--main);
+  transform: translate(-50%, -50%);
+}
+.lineup__keyword {            /* Noto Serif Display Medium 36 · Auto · 0% · a1 */
+  font-family: 'Noto Serif Display', serif;
+  font-size: 1.875vw;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--a1);
+  opacity: 0;
+  transform: translate(-50%, -10%);
+}
+
+/* hover / 키보드 포커스 */
+.lineup__item:hover::before,
+.lineup__item:focus-visible::before { opacity: 1; }
+
+.lineup__item:hover .lineup__name,
+.lineup__item:focus-visible .lineup__name {
+  font-size: 1.25vw;          /* 호버 시 Lora Medium 24 · -1.1% · s3 */
+  font-weight: 500;
+  color: rgba(205, 233, 249, .6);   /* s3 · 시안처럼 배경에 은은하게 묻히도록 */
+  text-shadow: none;
+  filter: blur(0.4px);
+  transform: translate(-50%, -5.7vw);   /* 시안: 키워드 위 약 136px */
+}
+.lineup__item:hover .lineup__keyword,
+.lineup__item:focus-visible .lineup__keyword {
+  opacity: 1;
+  text-shadow: 0 0.06vw 0.25vw rgba(0, 45, 100, .22), 0 0 1.4vw rgba(0, 60, 130, .28);   /* 밝은 배경에서도 읽히는 연한 그림자 */
+  transform: translate(-50%, -50%);
+}
+.lineup__item:focus-visible { outline: none; }
+/* 4번째(Cellmazing) 칸은 뒤 물결이 가장 밝아 그림자를 조금 더 진하게 */
+.lineup__item[data-line="cellmazing"]:hover .lineup__keyword,
+.lineup__item[data-line="cellmazing"]:focus-visible .lineup__keyword {
+  text-shadow: 0 0.06vw 0.25vw rgba(0, 45, 100, .32), 0 0 1.4vw rgba(0, 60, 130, .42), 0 0 2.6vw rgba(0, 60, 130, .2);
+}
+
+/* ----- 라인별 무드 화면 ----- */
+.lineup__mood {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .8s ease, visibility 0s linear .8s;
+}
+.lineup__mood.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .8s ease;
+}
+/* 라인별 배경 (영상) — 열릴 때 살짝 확대된 상태에서 제자리로 */
+.lineup__texture {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.12);
+  transition: transform 2.2s cubic-bezier(.2, .7, .3, 1);
+}
+.lineup__mood.is-open .lineup__texture { transform: scale(1); }
+.lineup__texture--video { width: 100%; height: 100%; object-fit: cover; }
+.lineup__mood--balanceful .lineup__mood-title { color: #296e05; }   /* 라인 컬러: 그린 */
+.lineup__mood--cellmazing .lineup__mood-title { color: #c2345a; }   /* 라인 컬러: 핑크 (핑크 배경에서 읽히도록 한 톤 진하게) */
+.lineup__mood--solid-in .lineup__mood-title { color: #c47f00; }   /* 라인 컬러: 옐로 (노란 배경에서 읽히도록 진한 앰버) */
+.lineup__mood--for-men .lineup__mood-title { color: #1a826b; }   /* 라인 컬러: 민트 그린 (시안 추출) */
+
+.lineup__mood-title,
+.lineup__mood-desc {
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 1.2vw);
+  transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .3, 1);
+}
+.lineup__mood-title {
+  top: 42.5%;
+  font-family: 'Noto Serif', serif;
+  font-style: italic;
+  font-size: 3.15vw;          /* 81px */
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main);
+}
+.lineup__mood-desc {
+  top: 54.3%;
+  font-size: 1.09vw;          /* 28px */
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #4a4a4a;
+}
+.lineup__mood.is-open .lineup__mood-title { opacity: 1; transform: translate(-50%, 0); transition-delay: .35s; }
+.lineup__mood.is-open .lineup__mood-desc  { opacity: 1; transform: translate(-50%, 0); transition-delay: .55s; }
+
+/* ===== Skin Care =====
+   기준 시안 2576px → vw 환산 (px / 25.76) */
+.skincare {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 1275;
+  background: var(--bc);
+}
+.skincare__head {
+  position: absolute;
+  top: 10.3vw;
+  left: 8.46vw;
+}
+.skincare__title {            /* Noto Serif Display Medium 60 · Auto · 0% · s1 */
+  font-family: 'Noto Serif Display', serif;
+  font-size: 3.125vw;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--s1);
+}
+.skincare__sub {              /* Pretendard Medium 20 · 150% · -2% · a3 */
+  margin-top: 0.6vw;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 1.042vw;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--a3);
+}
+
+/* 카테고리 탭 + view more */
+.skincare__nav {
+  position: absolute;
+  top: 24.7vw;
+  left: 8.46vw;
+  width: 44.7vw;              /* 탭 시작 ~ view more 끝 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.skincare__tabs { display: flex; gap: 1.55vw; }
+.skincare__tab {
+  position: relative;
+  display: inline-grid;       /* 굵기가 바뀌어도 탭 간격 고정 */
+  padding: 0.3vw 0;
+  font-family: 'Pretendard', sans-serif;   /* Medium 20 · 150% · -2% · a3 */
+  font-size: 1.042vw;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--a3);
+  transition: color .3s ease;
+}
+.skincare__tab::before {      /* 굵은 글자 폭만큼 미리 자리 확보 (안 보임) */
+  content: attr(data-label);
+  font-weight: 700;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+.skincare__tab::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -0.25vw;
+  height: 2px;
+  background: var(--main);
+  transform: scaleX(0);
+  transition: transform .35s var(--ease);
+}
+.skincare__tab:hover { color: var(--main); }
+.skincare__tab.is-active { font-weight: 700; color: var(--main); }   /* Bold 20 · main */
+.skincare__tab:focus-visible::after { transform: scaleX(1); }
+.skincare__more {             /* Pretendard Regular 16 · 150% · -2% · a3 */
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.833vw;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--a3);
+  transition: color .3s ease;
+}
+.skincare__more:hover { color: var(--main); }
+
+/* 제품 카드 */
+.skincare__list {
+  position: absolute;
+  top: 29.43vw;               /* 758px */
+  left: 8.11vw;               /* 209px */
+  display: flex;
+  gap: 1.59vw;                /* 41px */
+  list-style: none;
+}
+.skincare__item {
+  width: 14.01vw;             /* 361px */
+  height: 17.12vw;            /* 441px */
+  overflow: hidden;
+  background: #f4f2f3;
+  opacity: 0;
+  transform: translateY(1.2vw);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.3,1);
+}
+.skincare__list.is-visible .skincare__item { opacity: 1; transform: none; }
+.skincare__list.is-visible .skincare__item:nth-child(2) { transition-delay: .1s; }
+.skincare__list.is-visible .skincare__item:nth-child(3) { transition-delay: .2s; }
+.skincare__item a { display: block; height: 100%; }
+.skincare__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2,.7,.3,1);
+}
+.skincare__item:hover img { transform: scale(1.06); }
+
+/* 모델 비주얼: 왼쪽 위·오른쪽 아래만 둥근 모서리 */
+.skincare__visual {
+  position: absolute;
+  top: 2.91vw;                /* 75px */
+  left: 56.21vw;              /* 1448px */
+  width: 35.68vw;             /* 919px */
+  height: 43.63vw;            /* 1124px */
+  overflow: hidden;
+  border-radius: 4.85vw 0 4.85vw 0;
+}
+.skincare__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 1.6s cubic-bezier(.2,.7,.3,1);
+}
+.skincare__visual.is-visible img { transform: scale(1); }
+
+/* ===== Care by Skin Concern =====
+   기준 시안 2576×987px → vw 환산 (px / 25.76)
+   섹션 높이 = 화면 1장 + 단계 전환용 스크롤 거리(단계당 60vh) */
+.concern {
+  --stage-h: 38.32vw;          /* 시안 높이 987px (2576 기준) */
+  --header-h: 4.6vw;
+  position: relative;
+  height: calc(var(--stage-h) + 120vh);   /* 시안 높이 + 단계 전환용 스크롤 거리 */
+  background: var(--a1);
+}
+/* 시안 높이 그대로, 고정 헤더 바로 아래에 붙어 고정 */
+.concern__stage {
+  position: sticky;
+  top: var(--header-h);
+  height: var(--stage-h);
+  overflow: hidden;
+}
+.concern__inner {
+  position: absolute;
+  inset: 0;
+}
+
+/* 배경: 테마 컬러 그라데이션 3장을 겹쳐 두고 단계마다 크로스페이드 */
+.concern__bgs, .concern__bg { position: absolute; inset: 0; }
+.concern__bg {
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.concern__bg.is-active { opacity: 1; }
+/* 위로 스크롤해 이전 단계로 돌아갈 때: 전환을 약 2.5배 빠르게 */
+.concern.is-reverse .concern__bg { transition-duration: .4s; }
+.concern.is-reverse .concern__card { transition-duration: .35s, .5s; }
+.concern.is-reverse .concern__label { transition-duration: .3s, .4s; transition-delay: 0s, 0s; }
+.concern__bg--hydration { background-image: url("../images/concern/hydration-bg.jpg"); }
+.concern__bg--calming   { background-image: url("../images/concern/calming-bg.jpg"); }
+.concern__bg--barrier   { background-image: url("../images/concern/barrier-bg.jpg"); }
+
+.concern__title {
+  position: absolute;
+  top: 7.55vw;
+  left: 16.23vw;               /* 418px */
+  font-family: 'Noto Serif Display', serif;   /* Medium 72 · 160% · 0% · #333 */
+  font-size: 3.75vw;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: #333;
+}
+
+/* 텍스처 카드: 왼쪽 위·오른쪽 아래 둥근 모서리 */
+.concern__cards {
+  position: absolute;
+  top: 7.26vw;                 /* 187px */
+  left: 54vw;                  /* 1391px */
+  width: 29.93vw;              /* 771px */
+  height: 28.46vw;             /* 733px */
+  border-radius: 2.2vw 0 2.2vw 0;
+  overflow: hidden;
+  perspective: 1200px;
+}
+.concern__card {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.12) rotateX(6deg);
+  transition: opacity .9s ease, transform 1.3s cubic-bezier(.2, .7, .3, 1);
+}
+.concern__card.is-active { opacity: 1; transform: none; }
+.concern__card img,
+.concern__card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.concern__label {
+  position: absolute;
+  top: 17.2%;
+  left: 50%;
+  font-family: 'Lora', serif;  /* Bold Italic 48 · Auto · 0% + Glass(빛 -45° · 80%) */
+  font-style: italic;
+  font-size: 2.5vw;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0.04vw rgba(255, 255, 255, .55);     /* 유리 가장자리 */
+  text-shadow:
+    -0.06vw -0.06vw 0 rgba(255, 255, 255, .75),            /* 왼쪽 위(-45°)에서 받은 빛 */
+    0.06vw 0.08vw 0.12vw rgba(0, 30, 60, .12),              /* 반대편 굴절 그림자 */
+    0 0 0.8vw rgba(255, 255, 255, .35);                     /* 은은한 유리 광 */
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 1vw);
+  transition: opacity .8s ease .25s, transform 1s cubic-bezier(.2, .7, .3, 1) .25s;
+}
+.concern__card.is-active .concern__label { opacity: 1; transform: translate(-50%, 0); }
+/* 세 키워드 모두 배경에 녹아드는 유리 글자 (테두리만 살짝 도드라짐) · 색은 라인별 */
+.concern__card--hydration .concern__label {
+  color: rgba(0, 79, 158, .38);     /* main */
+  text-shadow: -0.05vw -0.05vw 0 rgba(255,255,255,.55), 0.05vw 0.06vw 0.06vw rgba(0, 50, 110, .32);
+}
+.concern__card--hydration .concern__label,
+.concern__card--calming .concern__label,
+.concern__card--barrier .concern__label {
+  -webkit-text-stroke: 0.03vw rgba(255, 255, 255, .4);
+}
+.concern__card--calming .concern__label {
+  color: rgba(29, 107, 99, .38);   /* #1D6B63 */
+  text-shadow: -0.05vw -0.05vw 0 rgba(255,255,255,.5), 0.05vw 0.06vw 0.06vw rgba(20, 80, 70, .32);
+}
+.concern__card--barrier .concern__label {
+  color: rgba(255, 84, 136, .38);  /* #FF5488 */
+  text-shadow: -0.05vw -0.05vw 0 rgba(255,255,255,.55), 0.05vw 0.06vw 0.06vw rgba(180, 60, 100, .3);
+}
+
+/* ===== Promotion Banner =====
+   기준 시안 2576×537px → vw 환산 (px / 25.76) */
+.promo {
+  width: 100%;
+  aspect-ratio: 2576 / 537;
+  padding: 3.88vw 4.15vw 0;          /* 위 100px, 좌우 107px */
+  background: var(--bc);
+}
+.promo__banner {
+  position: relative;
+  display: block;
+  height: 13.04vw;                   /* 336px */
+  overflow: hidden;
+  border-radius: 0 4.93vw 0 4.93vw;  /* 오른쪽 위·왼쪽 아래만 둥글게 */
+  isolation: isolate;
+}
+.promo__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #a7d6f0 url("../images/promo/suncream.jpg") center / cover no-repeat;
+  transition: transform 1.2s cubic-bezier(.2, .7, .3, 1);
+}
+.promo__banner:hover .promo__bg { transform: scale(1.04); }
+
+.promo__text {
+  position: absolute;
+  top: 4.19vw;                       /* 행간 150% 반영해 글자 위치 유지 */
+  left: 6.9vw;                       /* 285 - 107 = 178px */
+  display: flex;
+  flex-direction: column;
+  gap: 0.26vw;
+}
+.promo__sub {                        /* Pretendard SemiBold 24 · 150% · -2% · main */
+  font-family: 'Pretendard', sans-serif;
+  font-size: 1.25vw;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--main);
+}
+.promo__name {                       /* Pretendard Bold 36 · 150% · 0% · a4 */
+  font-family: 'Pretendard', sans-serif;
+  font-size: 1.875vw;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--a4);
+}
+
+/* ===== Event (Slide) =====
+   기준 시안 2576×1275px → vw 환산 (px / 25.76)
+   한 장 = 왼쪽 화보 + 오른쪽 제품(검정 40% 덮개 + 텍스트) */
+.event {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 1275;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+/* 페이드 슬라이드: 슬라이드를 겹쳐 두고 현재 장만 서서히 나타남 */
+.event__track { position: relative; height: 100%; }
+.event__slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s ease, visibility 0s linear .7s;
+}
+.event__slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease;
+}
+/* 나타나는 동안 사진이 살짝 줌아웃 */
+.event__slide img { transform: scale(1.06); transition: transform 4s cubic-bezier(.2, .6, .3, 1); }
+.event__slide.is-active img { transform: none; }
+.event__photo, .event__product { position: relative; overflow: hidden; }
+.event__photo img, .event__product img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.event__product::after {           /* var(--a4) 40% 덮개 */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .4);
+}
+
+.event__text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  text-align: center;
+  color: var(--a1);
+}
+.event__eyebrow {
+  position: absolute;
+  top: 42.1%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Lora', serif;      /* Medium Italic 18 · Auto · -1.1% */
+  font-style: italic;
+  font-size: 0.9375vw;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.011em;
+  white-space: nowrap;
+}
+.event__title {
+  position: absolute;
+  top: 47.5%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Pretendard', sans-serif;   /* Bold 36 · Auto · -2% */
+  font-size: 1.875vw;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.event__desc {
+  position: absolute;
+  top: 53.7%; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Pretendard', sans-serif;   /* SemiBold 16 · 160% · -2% */
+  font-size: 0.833vw;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.event__more {
+  position: absolute;
+  top: 67.8%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75vw;
+  font-family: 'Pretendard', sans-serif;   /* Medium 18 · 154% · -2% */
+  font-size: 0.9375vw;
+  font-weight: 500;
+  line-height: 1.54;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.event__more span { transition: transform .4s cubic-bezier(.2, .7, .3, 1); }
+.event__more:hover span { transform: translateX(.4vw); }
+
+/* 슬라이드가 바뀌면 텍스트가 차례로 떠오름 */
+.event__text > * { opacity: 0; translate: 0 1vw; transition: opacity .7s ease, translate .9s cubic-bezier(.2, .7, .3, 1); }
+.event__slide.is-active .event__text > * { opacity: 1; translate: 0 0; }
+.event__slide.is-active .event__eyebrow { transition-delay: .15s; }
+.event__slide.is-active .event__title   { transition-delay: .22s; }
+.event__slide.is-active .event__desc    { transition-delay: .29s; }
+.event__slide.is-active .event__more    { transition-delay: .36s; }
+
+/* 페이지 점: 왼쪽 화보 가운데 아래 / 현재 점은 링 */
+.event__dots {
+  position: absolute;
+  left: 25%;
+  bottom: 2.15vw;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.24vw;
+}
+.event__dots button {
+  width: 0.4vw; height: 0.4vw;     /* 10px */
+  border-radius: 50%;
+  background: var(--a1);
+  transition: width .3s ease, height .3s ease, background-color .3s ease, box-shadow .3s ease;
+}
+/* 점이 작아 누르기 어려워서, 보이는 크기는 그대로 두고 클릭 영역만 넓힘 */
+.event__dots button { position: relative; cursor: pointer; }
+.event__dots button::after {
+  content: '';
+  position: absolute;
+  inset: -0.8vw;
+  border-radius: 50%;
+}
+.event__dots button:hover:not(.is-active) { background: rgba(255, 255, 255, .7); }
+.event__dots button.is-active {
+  width: 0.55vw; height: 0.55vw;   /* 14px 링 */
+  background: transparent;
+  box-shadow: inset 0 0 0 0.12vw var(--a1);
+}
+
+/* ===== Brand Value =====
+   기준 시안 2576×1275px → vw 환산 (px / 25.76)
+   단계당 70vh 스크롤 → 4단계 전환 */
+.brand {
+  --stage-h: min(49.5vw, calc(100vh - 4.6vw));
+  position: relative;
+  height: calc(var(--stage-h) + 210vh);
+  background: var(--bc);
+}
+/* 끝까지 본 뒤: 고정 스크롤 없이 마지막 장면만 한 화면으로 */
+.brand.is-done { height: var(--stage-h); }
+.brand.is-done .brand__stage { position: relative; top: 0; }
+.brand__stage {
+  position: sticky;
+  top: 4.6vw;                       /* 고정 헤더 아래 */
+  height: var(--stage-h);
+  overflow: hidden;
+}
+.brand__scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .9s ease, visibility 0s linear .9s;
+}
+.brand__scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .9s ease;
+}
+
+/* ① YOUR SKIN IS OUR PLANET */
+.brand__scene--intro {
+  background: #e3f2fe url("../images/brand/intro-bg.jpg") center / cover no-repeat;
+  text-align: center;
+}
+.brand__planet {
+  position: absolute;
+  top: 41.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Noto Serif Display', serif;   /* Medium 60 · Auto · 3% · main */
+  font-size: 3.125vw;
+  font-weight: 500;
+  line-height: 1;                   /* Auto지만 위치 계산을 위해 글자 높이로 고정 */
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--main);
+}
+.brand__planet-desc {
+  position: absolute;
+  top: 51.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Pretendard', sans-serif;   /* Medium 18 · 160% · -2% · 가운데 · a3 */
+  font-size: 0.9375vw;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--a3);
+}
+.brand__scene--intro .brand__planet,
+.brand__scene--intro .brand__planet-desc {
+  opacity: 0;
+  translate: 0 1.2vw;
+  transition: opacity 1s ease, translate 1.2s cubic-bezier(.2, .7, .3, 1);
+}
+.brand.is-visible .brand__scene--intro.is-active .brand__planet,
+.brand.is-visible .brand__scene--intro.is-active .brand__planet-desc { opacity: 1; translate: 0 0; }
+.brand.is-visible .brand__scene--intro.is-active .brand__planet-desc { transition-delay: .2s; }
+
+/* ② 핵심 가치 카드
+   - 2단계: 사진 + 영문 가치명
+   - 3단계(.is-revealed): 어둡게 덮이고 가치 설명 노출 (각 카드 호버 시에도 동일) */
+.brand__values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 100%;
+  list-style: none;
+}
+.brand__value {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  outline: none;
+  /* 장면이 열릴 때 카드가 차례로 올라옴 */
+  transform: translateY(8%);
+  opacity: 0;
+  transition: transform 1.1s cubic-bezier(.2, .7, .3, 1), opacity .9s ease;
+}
+.brand__scene--values.is-active .brand__value { transform: none; opacity: 1; }
+.brand__scene--values.is-active .brand__value:nth-child(2) { transition-delay: .12s; }
+.brand__scene--values.is-active .brand__value:nth-child(3) { transition-delay: .24s; }
+.brand__value img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.2, .7, .3, 1);
+}
+.brand__value::after {             /* 호버 시 var(--a4) 50% 덮개 */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--a4);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.brand__value-name,
+.brand__value-desc {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  white-space: nowrap;
+  text-align: center;
+  transition: top .7s cubic-bezier(.2, .7, .3, 1), font-size .7s cubic-bezier(.2, .7, .3, 1),
+              color .5s ease, opacity .5s ease, translate .7s cubic-bezier(.2, .7, .3, 1);
+}
+.brand__value-name {
+  top: 47.5%;
+  transform: translate(-50%, -50%);
+  font-family: 'Noto Serif', serif;   /* SemiBold 36 · Auto · 3% · #333 */
+  font-size: 1.875vw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #333;
+}
+.brand__value-desc {
+  top: 48.6%;
+  transform: translate(-50%, -50%);
+  font-family: 'Pretendard', sans-serif;   /* SemiBold 36 · 140% · -2% · 가운데 */
+  font-size: 1.875vw;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--a1);
+  opacity: 0;
+  translate: 0 1vw;
+}
+.brand__value:hover img,
+.brand__value:focus-visible img { transform: scale(1.05); }
+.brand__scene--values.is-revealed .brand__value::after,
+.brand__value:hover::after,
+.brand__value:focus-visible::after { opacity: .5; }
+.brand__scene--values.is-revealed .brand__value-name,
+.brand__value:hover .brand__value-name,
+.brand__value:focus-visible .brand__value-name {
+  top: 32.2%;
+  font-size: 0.729vw;               /* 공개 후: Noto Serif Bold 14 · 3% · a1 */
+  font-weight: 700;
+  color: var(--a1);
+}
+.brand__scene--values.is-revealed .brand__value-desc,
+.brand__value:hover .brand__value-desc,
+.brand__value:focus-visible .brand__value-desc { opacity: 1; translate: 0 0; transition-delay: .1s; }
+
+/* ③ OUR CONSCIOUS BEAUTY */
+.brand__scene--cycle { background: var(--bc); text-align: center; }
+.brand__eyebrow {                   /* Pretendard Regular 28 · Auto · 3% · a3 */
+  margin-top: 5vw;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 1.458vw;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.03em;
+  color: var(--a3);
+}
+.brand__cycle-title {               /* Pretendard Medium 30 · 160% · 0% · 가운데 · a4 */
+  margin-top: 2.85vw;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 1.5625vw;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--a4);
+}
+.brand__photos {
+  position: absolute;
+  top: 17vw;                        /* 438px */
+  left: 8.73vw;                     /* 225px */
+  display: flex;
+  gap: 5.79vw;                      /* 149px */
+  list-style: none;
+}
+.brand__photos li {
+  width: 23.64vw;                   /* 609px */
+  height: 25.82vw;                  /* 665px */
+  overflow: hidden;
+  border-radius: 0.5vw;
+  opacity: 0;
+  transform: translateY(2vw);
+  transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .3, 1);
+}
+.brand__scene--cycle.is-active .brand__photos li { opacity: 1; transform: none; }
+.brand__scene--cycle.is-active .brand__photos li:nth-child(2) { transition-delay: .12s; }
+.brand__scene--cycle.is-active .brand__photos li:nth-child(3) { transition-delay: .24s; }
+.brand__photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(.2, .7, .3, 1);
+}
+.brand__photos li:hover img { transform: scale(1.05); }
+
+/* ===== With Torriden =====
+   기준 시안 2576×1034px → vw 환산 (px / 25.76) */
+.with {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 1034;
+  background: var(--a1);
+}
+.with__title {
+  position: absolute;
+  top: 5.3vw;
+  left: 13.7vw;                     /* 353px */
+  font-family: 'Pretendard', sans-serif;   /* SemiBold 44 · Auto · -2% · main */
+  font-size: 2.292vw;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: var(--main);
+}
+.with__list {
+  position: absolute;
+  top: 10.87vw;                     /* 280px */
+  left: 12.58vw;                    /* 324px */
+  display: flex;
+  gap: 1.05vw;                      /* 27px */
+  list-style: none;
+}
+.with__item { width: 35.79vw; }     /* 922px */
+.with__item a { display: block; }
+.with__thumb {
+  display: block;
+  height: 20.15vw;                  /* 519px */
+  overflow: hidden;
+  border-radius: 0.6vw 0.6vw 0 0;   /* 위쪽 모서리만 둥글게 */
+}
+.with__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(.2, .7, .3, 1);
+}
+.with__name {
+  display: block;
+  margin: 1.15vw 0 0 0.56vw;
+  font-family: 'Noto Sans KR', 'Noto Sans', sans-serif;   /* Medium 22 · Auto · -7.5% · #000 */
+  font-size: 1.146vw;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.075em;
+  color: #000;
+}
+.with__desc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55vw;
+  margin: 1.05vw 0 0 0.56vw;
+  font-family: 'Noto Sans KR', 'Noto Sans', sans-serif;   /* Regular 16 · Auto · -4.5% · #4F4F4F */
+  font-size: 0.833vw;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: -0.045em;
+  color: #4f4f4f;
+}
+.with__desc i {
+  font-style: normal;
+  letter-spacing: 0;
+  color: #4f4f4f;
+  transition: transform .4s cubic-bezier(.2, .7, .3, 1);
+}
+.with__item a:hover .with__thumb img { transform: scale(1.05); }
+.with__item a:hover .with__desc i { transform: translateX(.35vw); }
+.with__item a:hover .with__name { color: var(--main); }
+
+/* ===== Best Review =====
+   기준 시안 2576×1073px → vw 환산 (px / 25.76) */
+.review {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 1073;
+  background: linear-gradient(to bottom, var(--a1) 26%, #e7f5fe 60%, #fefefe 90%);
+}
+.review__visual {
+  position: absolute;
+  top: 9.12vw;                      /* 235px */
+  left: 15.14vw;                    /* 390px */
+  width: 36.34vw;                   /* 936px */
+  height: 23.37vw;                  /* 602px */
+  overflow: hidden;
+  border-radius: 0.8vw;
+}
+.review__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.2, .7, .3, 1);
+}
+.review__visual:hover img { transform: scale(1.04); }
+
+.review__body {
+  position: absolute;
+  top: 12.2vw;
+  left: 53.6vw;                     /* 1381px */
+  width: 31.21vw;                   /* 804px */
+}
+.review__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 0 0.27vw;
+}
+.review__title {
+  font-family: 'Noto Serif', serif;   /* SemiBold 36 · Auto · -1.1% · #333 */
+  font-size: 1.875vw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.011em;
+  color: #333;
+}
+.review__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3vw;
+  font-family: 'Pretendard', sans-serif;   /* SemiBold 16 · Auto · 0% · a3 */
+  font-size: 0.833vw;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--a3);
+  transition: color .3s ease;
+}
+.review__all svg {
+  width: 0.36vw;
+  height: 0.62vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform .4s cubic-bezier(.2, .7, .3, 1);
+}
+.review__all:hover { color: var(--main); }
+.review__all:hover svg { transform: translateX(.3vw); }
+
+.review__card {
+  margin-top: 1.25vw;
+  height: 17.04vw;                  /* 439px */
+  padding: 2.65vw 2.6vw 0;
+  border-radius: 0.8vw;
+  background: var(--a1);
+  transition: box-shadow .5s ease, transform .5s ease;
+}
+.review__card:hover {
+  box-shadow: 0 1vw 2.5vw rgba(40, 120, 190, .1);
+  transform: translateY(-0.2vw);
+}
+.review__stars {                    /* 별 23×23 · 꼭짓점 5 · 안쪽 비율 38.2% · 라운드 1 · s1 */
+  display: flex;
+  gap: 0.1vw;
+  line-height: 0;
+}
+.review__stars svg {
+  width: 1.198vw;
+  height: 1.198vw;
+  fill: var(--s1);
+  stroke: var(--s1);
+  stroke-width: 1;                  /* 모서리 라운드 1 */
+  stroke-linejoin: round;
+}
+.review__headline {               /* "느낌!" : Pretendard SemiBold 24 · Auto · -2% · a4 */
+  margin-top: 0.85vw;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 1.25vw;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: var(--a4);
+}
+.review__headline mark {          /* 강조 : Pretendard Bold 24 · -2% · 배경 #30C4FF */
+  display: inline-block;
+  padding: 0.33vw 0.42vw;
+  margin-right: 0.08vw;
+  background: #30c4ff;
+  font-weight: 700;
+  color: var(--a1);
+}
+.review__text {                   /* Pretendard Medium 16 · 140% · -2% · a3 */
+  margin-top: 2.65vw;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.833vw;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--a3);
+}
+.review__tags {                   /* Pretendard Medium 14 · Auto · 0% · a3 */
+  display: flex;
+  gap: 0.95vw;
+  margin-top: 0.85vw;
+  list-style: none;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.729vw;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--a3);
+}
+
+/* ===== Customer Support =====
+   기준 시안 2576×1275px → vw 환산 (px / 25.76) */
+.support {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 1275;
+  background: var(--a1);
+}
+.support__panel {
+  position: absolute;
+  top: 4.15vw;                      /* 107px */
+  left: 2.6vw;                      /* 67px */
+  right: 2.6vw;
+  height: 41.15vw;                  /* 1060px */
+  overflow: hidden;                 /* 아래 카드는 패널 끝에서 잘림 (시안) */
+  border-radius: 2.13vw;
+  background: #cee9fa;
+}
+.support__title {
+  position: absolute;
+  top: 5.05vw;
+  left: 9.82vw;                     /* 320 - 67 = 253px */
+  font-family: 'Baskervville', 'Libre Baskerville', serif;   /* SemiBold 60 · 140% · -2% · main */
+  font-size: 3.125vw;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--main);
+}
+.support__tabs {
+  position: absolute;
+  top: 20.6vw;
+  left: 9.74vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.42vw;
+}
+.support__tabs button {
+  position: relative;
+  padding: 0 0 0.25vw;
+  font-family: 'Pretendard', sans-serif;   /* Medium 18 · Auto · -2% · a3 */
+  font-size: 0.9375vw;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: var(--a3);
+  transition: color .3s ease;
+}
+.support__tabs button::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -0.25vw;
+  height: 3px;                      /* Stroke 3 · main · 글자 폭에 맞춤 */
+  background: var(--main);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s cubic-bezier(.65, 0, .35, 1);
+}
+.support__tabs button:hover { color: var(--main); }
+.support__tabs button.is-active {  /* Medium 24 · Auto · 0% · main */
+  font-size: 1.25vw;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--main);
+}
+.support__tabs button.is-active::after { transform: scaleX(1); }
+
+/* 카드: 2열, 오른쪽 열은 아래로 어긋나게 */
+.support__card {
+  position: absolute;
+  width: 22.52vw;                   /* 580px */
+  height: 15.72vw;                  /* 405px */
+  padding: 2.4vw 2.17vw 0;
+  border-radius: 1.86vw;
+  background: var(--a1);
+  /* 등장(.reveal)은 transform, 호버·필터는 translate/scale 로 분리해 서로 덮어쓰지 않게 */
+  transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.3,1), translate .5s cubic-bezier(.2, .7, .3, 1), scale .5s ease, box-shadow .5s ease, filter .5s ease;
+}
+.support__card--notice { top: 5.01vw;  left: 34.94vw; }   /* 967, 236 */
+.support__card--faq    { top: 22.09vw; left: 34.94vw; }   /* 967, 676 */
+.support__card--event  { top: 11.14vw; left: 59.08vw; }   /* 1589, 394 */
+.support__card--qna    { top: 28.42vw; left: 59.08vw; }   /* 1589, 839 */
+.support__card.reveal {
+  /* 공용 .reveal 전환보다 우선 적용 → 호버 이동·그림자도 부드럽게 */
+  transition: opacity .9s ease, transform 1s cubic-bezier(.2, .7, .3, 1),
+              translate .7s cubic-bezier(.22, .61, .36, 1), scale .6s ease,
+              box-shadow .7s cubic-bezier(.22, .61, .36, 1), filter .5s ease;
+  box-shadow: 0 0 0 rgba(30, 100, 170, 0);
+}
+.support__card:hover {
+  translate: 0 -0.25vw;
+  box-shadow: 0 0.8vw 2vw rgba(30, 100, 170, .1);
+}
+.support__label {                  /* Pretendard Bold 14 · 150% · -2% · main */
+  display: block;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.729vw;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--main);
+}
+.support__card-title {
+  display: block;
+  margin-top: 1.5vw;
+  white-space: nowrap;
+  font-family: 'Pretendard', sans-serif;   /* Medium 24 · 150% · -2% · #000 */
+  font-size: 1.25vw;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+.support__card-title span { margin-left: 0.1em; }
+.support__card-text {              /* Pretendard Regular 14 · 160% · 0% · a3 */
+  margin-top: 1.55vw;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.729vw;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--a3);
+}
+.support__period {
+  display: block;
+  margin-top: 0.72vw;
+  font-size: 0.74vw;
+  line-height: 1;
+  color: #444;
+}
+.support__card[data-layout="event"] .support__card-text { margin-top: 4.1vw; }
+.support__card[data-layout="short"] .support__card-text { margin-top: 2.05vw; }
+
+/* 탭 필터: 선택 안 된 카드는 흐리게 */
+/* 탭을 바꾸면 카드 4장 내용이 해당 카테고리 글로 교체 (살짝 사라졌다 다시 떠오름) */
+.support__card > * { transition: opacity .3s ease, translate .45s cubic-bezier(.2, .7, .3, 1); }
+.support__cards.is-swapping .support__card > * { opacity: 0; translate: 0 0.5vw; }
+
+/* ===== Footer =====
+   기준 시안 2576×625px → vw 환산 (px / 25.76) */
+.footer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2576 / 625;
+  background: #cee9fa;
+  color: #111;
+}
+.footer a { transition: color .3s ease; }
+.footer a:hover { color: var(--main); }
+.footer__head {                     /* Pretendard Medium 20 · Auto · 0% · a4 */
+  font-family: 'Pretendard', sans-serif;
+  font-size: 1.042vw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--a4);
+  white-space: nowrap;
+}
+.footer__cs {
+  position: absolute;
+  top: 4.75vw;
+  left: 8.85vw;                     /* 228px */
+}
+.footer__phone {
+  display: block;
+  margin-top: 0.85vw;
+  font-family: 'Pretendard', sans-serif;   /* SemiBold 35 · Auto · 0% · a4 */
+  font-size: 1.823vw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--a4);
+}
+.footer__hours {
+  margin-top: 0.7vw;
+  font-family: 'Pretendard', sans-serif;   /* Regular 14 · 0% · a3 */
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 0.729vw;
+  line-height: 1.5;
+  color: var(--a3);
+}
+.footer__col {
+  position: absolute;
+  top: 4.7vw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95vw;
+}
+.footer__col a {
+  font-family: 'Pretendard', sans-serif;   /* Regular 14 · 0% · a3 */
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 0.729vw;
+  line-height: 1;
+  color: var(--a3);
+}
+.footer__col .footer__head { margin-bottom: 0.2vw; }
+.footer__col--order   { left: 20.69vw; }   /* 533px */
+.footer__col--qna     { left: 29.15vw; }   /* 751px */
+.footer__col--partner { left: 35.25vw; }   /* 908px */
+.footer__info {
+  position: absolute;
+  top: 4.65vw;
+  left: 74.22vw;                    /* 1912px */
+  font-style: normal;
+  font-family: 'Pretendard', sans-serif;   /* Regular 14 · 0% · a3 */
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 0.729vw;
+  line-height: 1.57;
+  color: var(--a3);
+  white-space: nowrap;
+}
+.footer__logo {
+  position: absolute;
+  top: 16.6vw;
+  left: 8.85vw;
+  display: block;
+  width: 15.76vw;                   /* 406px */
+}
+.footer__logo img { width: 100%; height: auto; filter: brightness(0) invert(1); }
+.footer .footer__logo:hover { opacity: .8; }
+.footer__legal {
+  position: absolute;
+  top: 18.7vw;
+  left: 74.22vw;
+  font-family: 'Pretendard', sans-serif;   /* Regular 14 · 0% · a3 */
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 0.729vw;
+  line-height: 1;
+  color: var(--a3);
+  white-space: nowrap;
+}
+
+/* ===== 스크롤 등장 (공용) ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s cubic-bezier(.2,.7,.3,1), transform 1s cubic-bezier(.2,.7,.3,1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal--d1 { transition-delay: .15s; }
+.reveal--d2 { transition-delay: .3s; }
+.reveal--d3 { transition-delay: .45s; }
+
+/* ===== 첫 진입 애니메이션 ===== */
+.header__logo, .header__nav, .header__util {
+  opacity: 0;
+  animation: fadeDown .9s cubic-bezier(.2, .7, .3, 1) .5s forwards;
+}
+.header__nav  { animation-delay: .6s; }
+.header__util { animation-delay: .7s; }
+@keyframes fadeDown {
+  from { opacity: 0; translate: 0 -12px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.banner__track { animation: bannerIn 1.4s ease forwards; }
+@keyframes bannerIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .event__slide img { transform: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .header__logo, .header__nav, .header__util { opacity: 1; }
+  .banner__slide > img { transform: none; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* 미스트 배경: 피그마처럼 물결 사진을 흰 바탕 위에 연하게(불투명도 35%), 물빛은 선명하게 */
+.best__slide--mist { background: #fff; }
+.best__slide--mist .best__bg { opacity: .35; filter: saturate(1.8); }
+
+/* =========================================================
+   반응형 (Responsive)
+   ---------------------------------------------------------
+   · 1920 시안을 vw로 환산해 데스크톱(1025px~)은 비율 그대로 유지
+   · 1025~1439px : 작은 글자가 읽기 어려워지지 않도록 최소 크기 보장
+   · ~1024px (태블릿) : 절대 위치 레이아웃 → 흐름 레이아웃, 햄버거 메뉴
+   · ~767px  (모바일) : 1단 구성, 터치 친화 크기
+   ========================================================= */
+
+.header__menu { display: none; }
+
+/* ---------- 1025 ~ 1439px : 작은 글자 최소 크기 ---------- */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .header__nav a { font-size: max(1.04vw, 14px); }
+  .skincare__more, .newitem__desc, .event__desc, .with__desc,
+  .review__all, .review__text, .footer__hours, .footer__col a,
+  .footer__info, .footer__legal { font-size: max(0.833vw, 12px); }
+  .review__tags, .support__label { font-size: max(0.729vw, 11px); }   /* 고객지원 카드 본문은 고정 높이 카드라 시안 비율 유지 */
+  .event__eyebrow, .event__more, .brand__planet-desc, .support__tabs button { font-size: max(0.9375vw, 13px); }
+}
+
+/* ---------- 태블릿 + 모바일 : ~1024px ---------- */
+@media (max-width: 1024px) {
+  :root { --gutter: clamp(20px, 4vw, 40px); --hd: 60px; }
+  html.is-locked { overflow: hidden; }
+  body { font-size: 15px; }
+
+  /* Header + 햄버거 메뉴 */
+  .header { height: var(--hd); padding: 0 var(--gutter); }
+  .header.is-scrolled { height: 56px; }
+  .header__logo { width: 112px; position: relative; z-index: 2; }
+  .header__util { gap: 18px; margin-left: auto; position: relative; z-index: 2; }
+  .header__util a { width: 22px; height: 22px; }
+  .header__menu {
+    position: relative; z-index: 2;
+    display: grid; align-content: center; gap: 4px;            /* 다른 아이콘(22px 박스 · 선 1.75px)과 같은 크기감 */
+    width: 40px; height: 40px; margin-left: 12px; margin-right: -11px; padding: 0 11px;
+  }
+  .header__menu span {
+    display: block; height: 1.75px; border-radius: 2px; background: currentColor;
+    transition: transform .35s var(--ease), opacity .25s ease;
+  }
+  .header.is-menu-open .header__menu span:nth-child(1) { transform: translateY(5.75px) rotate(45deg); }
+  .header.is-menu-open .header__menu span:nth-child(2) { opacity: 0; }
+  .header.is-menu-open .header__menu span:nth-child(3) { transform: translateY(-5.75px) rotate(-45deg); }
+
+  .header__nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100vh; height: 100dvh;
+    transform: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 32px;
+    background: var(--a1);
+    color: var(--ink);
+    animation: none;
+    opacity: 0; visibility: hidden;
+    transition: opacity .4s ease, visibility 0s linear .4s;
+  }
+  .header__nav a { font-size: 22px; padding: 6px 0; }
+  .header.is-menu-open { color: var(--ink); background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .header.is-menu-open .header__logo img { filter: brightness(0) invert(.2); }
+  .header.is-menu-open .header__nav { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+  .header.is-menu-open .header__nav a { color: var(--ink); }
+
+  /* Main Banner */
+  .banner { aspect-ratio: 4 / 3; min-height: 0; max-height: 100svh; }
+  .banner__slide--lip > img { object-position: 30% center; }
+  .banner__copy > * { position: static; }
+  .banner__copy {
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+    padding: 0 var(--gutter) clamp(40px, 9vw, 80px);
+  }
+  .banner__slide--festa .banner__year { font-size: clamp(16px, 2.6vw, 26px); }
+  .banner__slide--festa .banner__title { font-size: clamp(36px, 7.4vw, 68px); line-height: 1.25; }
+  .banner__slide--lip .banner__copy { align-items: flex-end; text-align: right; }
+  .banner__slide--lip .banner__new { font-size: clamp(22px, 4.6vw, 44px); }
+  .banner__slide--lip .banner__title { font-size: clamp(30px, 6.4vw, 60px); line-height: 1.15; }
+  .banner__soli-logo { width: clamp(200px, 42vw, 400px); align-self: center; margin-bottom: auto; margin-top: 18%; }
+
+  /* Best Customer Pick : 위쪽 배경 위에 문구, 아래쪽 메인 패널에 제품 (위아래 분리)
+     태블릿 4:3 → 아래 패널이 사진 원본 비율(약 2:1)과 같아 제품이 잘리지 않음 */
+  .best { aspect-ratio: 4 / 3; }
+  .best__panel--side { display: none; }
+  .best__panel--main { left: 0; top: 38%; border-top-left-radius: 0; border-top-right-radius: 34vw; }
+  .best__panel--main::before { display: none; }
+  .best__panel img.best__photo-blur { display: none; }
+  .best__photo { object-position: center; }
+  .best__copy { left: calc(var(--gutter) + 1vw); right: var(--gutter); top: 9%; }
+  .best__desc br { display: none; }
+  .best__slide--lip .best__copy { color: #b8325a; }   /* 밝은 핑크 배경 위: 라인 컬러로 가독성 */
+  .best__slide--serum .best__bg, .best__slide--lip .best__bg { filter: brightness(.88); }   /* 배경 위 흰 문구 가독성 */
+  .best__title { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.25; }
+  .best__desc { margin-top: clamp(14px, 2.6vw, 28px); font-size: clamp(14px, 2vw, 19px); line-height: 1.6; }
+  .best__controls { left: auto; right: var(--gutter); bottom: clamp(16px, 3vw, 28px); }
+  .best__progress { width: clamp(100px, 18vw, 180px); height: 3px; }
+  .best__arrow { width: 36px; height: 36px; }
+  .best__arrow--prev { margin-left: 8px; }
+  .best__arrow svg { width: 8px; height: 14px; }
+
+  /* New Item : 정보(겹쳐 두고 교체) → 카드 갤러리 */
+  .newitem {
+    aspect-ratio: auto;
+    display: grid;
+    padding: clamp(56px, 9vw, 96px) 0 clamp(56px, 9vw, 96px) var(--gutter);
+    row-gap: clamp(28px, 5vw, 48px);
+  }
+  .newitem__info { position: relative; top: auto; left: auto; grid-area: 1 / 1; padding-right: var(--gutter); }
+  .newitem__label { font-size: 16px; }
+  .newitem__name { margin-top: 8px; font-size: clamp(22px, 3.6vw, 34px); line-height: 1.4; }
+  .newitem__desc { margin-top: 16px; font-size: clamp(14px, 1.9vw, 16px); line-height: 1.6; }
+  .newitem__price { margin-top: 16px; gap: 8px; }
+  .newitem__sale { padding: 3px 6px; border-radius: 3px; font-size: 14px; }
+  .newitem__price strong { font-size: 20px; }
+  .newitem__price del { font-size: 14px; }
+  .newitem__gallery {
+    position: relative; grid-area: 2 / 1;
+    top: auto; left: auto; right: auto;
+    height: clamp(260px, 52vw, 520px);
+  }
+  .newitem__track { gap: 14px; }
+  .newitem__card { flex: 0 0 clamp(200px, 40vw, 420px); }
+  /* 배경 사진 위 문구 가독성: 위쪽을 살짝 어둡게 */
+  .newitem__bgs::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .38) 0%, rgba(0, 0, 0, .18) 45%, rgba(0, 0, 0, 0) 70%); }
+
+  /* Product Line-up : 터치 기기에서는 이름 아래 키워드를 함께 표시 */
+  .lineup { aspect-ratio: 4 / 3; }
+  .lineup__name { font-size: clamp(16px, 2.5vw, 26px); transform: translate(-50%, -90%); }
+  .lineup__keyword {
+    font-size: clamp(12px, 1.7vw, 16px); white-space: normal; width: 90%; text-align: center;
+    color: rgba(0, 79, 158, .72); opacity: 1; transform: translate(-50%, 40%);
+    text-shadow: 0 0 8px rgba(255, 255, 255, .6);
+  }
+  .lineup__item:hover .lineup__name,
+  .lineup__item:focus-visible .lineup__name { font-size: clamp(16px, 2.5vw, 26px); color: var(--main); filter: none; transform: translate(-50%, -90%); }
+  .lineup__item:hover .lineup__keyword,
+  .lineup__item:focus-visible .lineup__keyword { transform: translate(-50%, 40%); color: var(--a1); text-shadow: 0 1px 8px rgba(0, 45, 100, .4); }
+  .lineup__mood-title { font-size: clamp(36px, 7vw, 64px); }
+  .lineup__mood-desc { font-size: clamp(14px, 2.2vw, 20px); white-space: normal; width: 86%; text-align: center; line-height: 1.5; }
+
+  /* Skin Care : 제목 → 탭 → 제품 3개 → 모델 사진 */
+  .skincare {
+    aspect-ratio: auto;
+    display: flex; flex-direction: column;
+    padding: clamp(56px, 9vw, 96px) var(--gutter);
+  }
+  .skincare__head, .skincare__nav, .skincare__list, .skincare__visual { position: static; }
+  .skincare__title { font-size: clamp(32px, 5.6vw, 52px); }
+  .skincare__sub { margin-top: 6px; font-size: clamp(14px, 2vw, 17px); }
+  .skincare__nav { width: auto; margin-top: 28px; gap: 16px; align-items: flex-end; }
+  .skincare__tabs {
+    gap: 22px; overflow-x: auto; scrollbar-width: none;
+    margin-right: auto; padding-bottom: 6px;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .skincare__tabs::-webkit-scrollbar { display: none; }
+  .skincare__tab { flex: none; font-size: 15px; padding: 6px 0; }
+  .skincare__tab::after { bottom: 0; }
+  .skincare__more { flex: none; font-size: 14px; padding-bottom: 12px; }
+  .skincare__list { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.8vw, 20px); }
+  .skincare__item { width: auto; height: auto; aspect-ratio: 361 / 441; transform: translateY(16px); }
+  .skincare__visual {
+    order: -1;
+    width: 100%; height: auto; aspect-ratio: 16 / 10;
+    margin-bottom: clamp(32px, 6vw, 56px);
+    border-radius: clamp(28px, 6vw, 60px) 0 clamp(28px, 6vw, 60px) 0;
+  }
+  .skincare__visual img { object-position: center 25%; }
+
+  /* Care by Skin Concern : 화면 고정 단계 전환 유지, 세로 배치 */
+  .concern { --header-h: 56px; --stage-h: min(calc(100svh - 56px), 130vw); }
+  .concern__title {
+    top: clamp(36px, 7vw, 64px); left: var(--gutter);
+    font-size: clamp(30px, 5.4vw, 52px); line-height: 1.3;
+  }
+  .concern__cards {
+    top: auto; bottom: clamp(32px, 6vw, 56px);
+    left: var(--gutter); right: var(--gutter); width: auto;
+    height: calc(100% - clamp(36px, 7vw, 64px) - 2 * 1.3 * clamp(30px, 5.4vw, 52px) - clamp(56px, 10vw, 96px));
+    border-radius: clamp(20px, 4vw, 40px) 0 clamp(20px, 4vw, 40px) 0;
+  }
+  .concern__label { font-size: clamp(30px, 6.4vw, 56px); -webkit-text-stroke-width: 1px; }
+
+  /* Promotion */
+  .promo { aspect-ratio: auto; padding: clamp(40px, 7vw, 72px) var(--gutter) 0; }
+  .promo__banner { height: clamp(150px, 30vw, 280px); border-radius: 0 clamp(28px, 6vw, 60px) 0 clamp(28px, 6vw, 60px); }
+  .promo__bg { background-position: 65% center; }
+  .promo__text { top: 50%; left: clamp(20px, 5vw, 56px); transform: translateY(-50%); gap: 4px; }
+  .promo__sub { font-size: clamp(13px, 2.2vw, 20px); }
+  .promo__name { font-size: clamp(17px, 3.4vw, 30px); line-height: 1.35; max-width: 62%; }
+  .promo__name { max-width: none; }
+  .promo__name span { display: block; white-space: nowrap; }   /* '다이브인 무기자차 / 마일드 선크림' 단위로 줄바꿈 */
+
+  /* Event : 문구를 절대 위치 대신 세로 정렬 묶음으로 (글자 크기가 바뀌어도 겹치지 않게) */
+  .event { aspect-ratio: 4 / 3; margin-top: clamp(40px, 7vw, 72px); }
+  .event__product::after { background: linear-gradient(180deg, rgba(0, 0, 0, .32) 0%, rgba(0, 0, 0, .5) 100%); }
+  .event__text {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 clamp(16px, 4vw, 40px);
+  }
+  .event__eyebrow, .event__title, .event__desc, .event__more { position: static; transform: none; }
+  .event__eyebrow { font-size: clamp(13px, 1.8vw, 16px); opacity: .9; }
+  .event__title { margin-top: 8px; font-size: clamp(20px, 3vw, 28px); line-height: 1.35; white-space: normal; }
+  .event__desc { margin-top: 12px; font-size: clamp(14px, 1.8vw, 15px); }
+  .event__more {
+    margin-top: clamp(20px, 3vw, 28px); gap: 8px;
+    padding: 10px 22px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px;
+    font-size: clamp(13px, 1.8vw, 15px);
+  }
+  .event__dots { bottom: 18px; gap: 16px; }
+  .event__dots button { width: 8px; height: 8px; }
+  .event__dots button.is-active { width: 12px; height: 12px; box-shadow: inset 0 0 0 2px var(--a1); }
+  .event__dots button::after { inset: -10px; }
+
+  /* Brand Value */
+  .brand { --stage-h: calc(100svh - 56px); }
+  .brand__stage { top: 56px; }
+  .brand__scene--intro {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 0 var(--gutter);
+  }
+  .brand__planet, .brand__planet-desc { position: static; transform: none; white-space: normal; }
+  .brand__planet { font-size: clamp(24px, 5vw, 48px); line-height: 1.25; }
+  .brand__planet-desc { font-size: clamp(14px, 2vw, 17px); }
+  .brand__value-name { font-size: clamp(20px, 3.4vw, 32px); }
+  .brand__value-desc { font-size: clamp(18px, 3vw, 28px); }
+  .brand__scene--values.is-revealed .brand__value-name,
+  .brand__value:hover .brand__value-name,
+  .brand__value:focus-visible .brand__value-name { font-size: 13px; top: 28%; }
+  /* Conscious Beauty: 내용을 화면 세로 가운데로 모아 아래 빈 여백 제거 */
+  .brand__scene--cycle { display: flex; flex-direction: column; justify-content: center; padding-bottom: 4vh; }
+  .brand__eyebrow { margin-top: 0; font-size: clamp(13px, 2vw, 18px); }
+  .brand__cycle-title { margin-top: 14px; font-size: clamp(17px, 2.8vw, 26px); padding: 0 var(--gutter); }
+  .brand__photos {
+    position: static; margin: clamp(32px, 6vw, 56px) var(--gutter) 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2.4vw, 28px);
+  }
+  .brand__photos li { width: auto; height: auto; aspect-ratio: 609 / 665; border-radius: 8px; transform: translateY(20px); }
+
+  /* With Torriden */
+  .with { aspect-ratio: auto; padding: clamp(56px, 9vw, 96px) var(--gutter); }
+  .with__title, .with__list { position: static; }
+  .with__title { font-size: clamp(26px, 4.4vw, 40px); }
+  .with__list { margin-top: 24px; gap: 20px; }
+  .with__item { flex: 1; width: auto; min-width: 0; }
+  .with__thumb { height: auto; aspect-ratio: 922 / 519; border-radius: 10px 10px 0 0; }
+  .with__name { margin: 14px 0 0; font-size: clamp(16px, 2.2vw, 20px); }
+  .with__desc { margin: 8px 0 0; gap: 6px; font-size: 14px; line-height: 1.5; }
+
+  /* Best Review */
+  .review {
+    aspect-ratio: auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3.4vw, 40px); align-items: center;
+    padding: clamp(56px, 9vw, 96px) var(--gutter);
+  }
+  .review__visual, .review__body { position: static; width: auto; }
+  .review__visual { height: 100%; min-height: 260px; border-radius: 12px; }
+  .review__title { font-size: clamp(24px, 3.6vw, 34px); }
+  .review__all { gap: 10px; font-size: 14px; }
+  .review__all svg { width: 7px; height: 12px; }
+  .review__card { margin-top: 16px; height: auto; padding: 28px 24px; border-radius: 12px; }
+  .review__stars { gap: 2px; }
+  .review__stars svg { width: 20px; height: 20px; }
+  .review__headline { margin-top: 14px; font-size: clamp(17px, 2.2vw, 20px); }
+  .review__headline mark { padding: 3px 6px; }
+  .review__text { margin-top: 18px; font-size: 14px; line-height: 1.6; }
+  .review__tags { margin-top: 12px; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+
+  /* Customer Support */
+  .support { aspect-ratio: auto; padding: clamp(40px, 7vw, 72px) var(--gutter); }
+  .support__panel {
+    position: static; height: auto;
+    padding: clamp(40px, 7vw, 64px) clamp(20px, 5vw, 48px);
+    border-radius: clamp(20px, 4vw, 36px);
+  }
+  .support__title, .support__tabs { position: static; }
+  .support__title { font-size: clamp(32px, 5.6vw, 52px); line-height: 1.25; }
+  .support__tabs { margin-top: 24px; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 12px 22px; }
+  .support__tabs button { padding: 4px 0; font-size: 15px; }
+  .support__tabs button.is-active { font-size: 17px; }
+  .support__tabs button::after { bottom: -2px; }
+  .support__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .support__card {
+    position: relative; inset: auto; top: auto; left: auto;
+    width: auto; height: auto; padding: 24px 22px 28px; border-radius: 18px;
+  }
+  .support__label { font-size: 13px; }
+  .support__card-title { margin-top: 10px; font-size: clamp(16px, 2.2vw, 19px); white-space: normal; }
+  .support__card-text { margin-top: 12px; font-size: 14px; line-height: 1.6; }
+  .support__card-text br { display: none; }
+  .support__period { margin-top: 8px; font-size: 13px; }
+  .support__card[data-layout="event"] .support__card-text,
+  .support__card[data-layout="short"] .support__card-text { margin-top: 12px; }
+  .support__card:hover { translate: 0 -3px; }
+
+  /* Footer */
+  .footer {
+    aspect-ratio: auto;
+    display: flex; flex-wrap: wrap; gap: 36px 48px;
+    padding: clamp(44px, 7vw, 72px) var(--gutter) 40px;
+  }
+  .footer__cs, .footer__col, .footer__info, .footer__logo, .footer__legal { position: static; }
+  .footer__head { font-size: 16px; }
+  .footer__phone { margin-top: 10px; font-size: 28px; }
+  .footer__hours { margin-top: 10px; font-size: 13px; }
+  .footer__menu { display: flex; flex-wrap: wrap; gap: 28px 40px; }
+  .footer__col { gap: 12px; }
+  .footer__col a { font-size: 14px; line-height: 1.3; }
+  .footer__col .footer__head { margin-bottom: 2px; }
+  .footer__info { flex-basis: 100%; font-size: 13px; line-height: 1.7; white-space: normal; }
+  .footer__logo { width: 150px; }
+  .footer__legal { align-self: flex-end; font-size: 13px; white-space: normal; }
+}
+
+/* ---------- 모바일 : ~767px ---------- */
+@media (max-width: 767px) {
+  .banner { aspect-ratio: 4 / 5; }
+  .banner__slide--festa > img { object-position: 42% center; }
+  .banner__slide--festa::after { background: linear-gradient(0deg, rgba(11, 13, 96, .7) 0%, rgba(11, 13, 96, .35) 45%, rgba(11, 13, 96, 0) 75%); }
+  .banner__slide--soli > img { object-position: 62% center; }
+  /* 립: 문구가 얼굴 옆에 겹치지 않도록 사진을 왼쪽으로, 문구 아래에 옅은 핑크 그라디언트 */
+  .banner__slide--lip > img { object-position: 18% center; }
+  .banner__slide--lip::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(0deg, rgba(255, 228, 234, .85) 0%, rgba(255, 228, 234, .5) 22%, rgba(255, 228, 234, 0) 42%);
+  }
+  .banner__slide--lip .banner__copy { z-index: 1; }
+
+  /* 모바일 4:5 : 아래 패널이 원본보다 좁아 제품 위치 기준으로 맞춤 */
+  .best { aspect-ratio: 4 / 5; }
+  .best__panel--main { top: 44%; border-top-right-radius: 40vw; }
+  .best__copy { top: 10%; }
+  .best__photo { object-position: 85% center; }
+  .best__slide--lip .best__photo { object-position: 70% center; }
+  .best__slide--solid .best__photo { object-position: 55% center; }
+
+  .newitem__card { flex-basis: 62vw; }
+  .newitem__gallery { height: 76vw; }
+
+  /* 라인업: 5칸을 세로로 쌓은 리스트 */
+  .lineup { aspect-ratio: auto; }
+  .lineup__list { grid-template-columns: 1fr; height: auto; }
+  .lineup__list li + li .lineup__item { border-top: 1px solid rgba(255, 255, 255, .35); }
+  .lineup__item { height: 26vw; min-height: 96px; }
+  .lineup__name, .lineup__item:hover .lineup__name, .lineup__item:focus-visible .lineup__name { font-size: 24px; }
+  .lineup__keyword { font-size: 14px; }
+
+  .skincare__visual { aspect-ratio: 4 / 5; }
+  .skincare__list { gap: 8px; }
+
+  .concern { --stage-h: calc(100svh - 56px); }
+
+
+  /* 이벤트: 위 화보 / 아래 제품 */
+  .event { aspect-ratio: auto; height: clamp(560px, 165vw, 760px); }
+  .event__slide { grid-template-columns: 1fr; grid-template-rows: 55fr 45fr; }
+  .event__photo img { object-position: center 30%; }
+  .event__dots { left: 50%; bottom: 20px; }       /* 문구 아래쪽, 화면 하단 가운데 */
+
+  .brand__values { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
+  .brand__value-name { top: 50%; }
+  .brand__value-desc { top: 58%; }
+  .brand__scene--values.is-revealed .brand__value-name,
+  .brand__value:hover .brand__value-name,
+  .brand__value:focus-visible .brand__value-name { top: 26%; }
+  .brand__photos { grid-template-columns: repeat(3, 1fr); }
+  .brand__photos li { aspect-ratio: 2 / 3; }   /* 세로로 길게 보여 화면을 채움 */
+
+  .with__list { flex-direction: column; gap: 32px; }
+
+  .review { grid-template-columns: 1fr; }
+  .review__visual { height: auto; min-height: 0; aspect-ratio: 936 / 602; }
+
+  .support__cards { grid-template-columns: 1fr; }
+
+  .footer { gap: 32px; }
+  .footer__cs { flex-basis: 100%; }
+  .footer__legal { align-self: auto; flex-basis: 100%; }
+}

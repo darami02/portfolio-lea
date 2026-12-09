@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="토리든 웹 리디자인 프로세스 — 문제 정의, Pain Point, 디자인 시스템, 메인 페이지 설계 (개인 포트폴리오)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23004f9e%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Georgia,serif%27 font-size=%2720%27 fill=%27%23fff%27 text-anchor=%27middle%27%3ET%3C/text%3E%3C/svg%3E" />
+  <title>Torriden Redesign Process</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&family=Playfair+Display:wght@400;500;700;800&family=Noto+Serif+Display:wght@400;500&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    /* ===== Design tokens (Design System 섹션 기준) ===== */
+    :root {
+      --main: #004f9e;
+      --sub1: #cde9f9;
+      --sub2: #6ecff6;
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Pretendard', sans-serif;
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Section 01 : Thumbnail =====
+       기준 화면 1920px → 모든 수치를 vw로 환산해 화면 크기에 맞춰 비율 유지 */
+    .thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #e6f1fb;    /* 이미지가 뜨기 전 바탕색 */
+      overflow: hidden;
+    }
+
+    /* 배경 이미지: 별도 레이어로 분리해 페이드인 */
+    .thumb__bg {
+      position: absolute;
+      inset: 0;
+      background: url("images/thumb_bg.jpg") center / cover no-repeat;
+      opacity: 0;
+      transform: scale(1.06);
+    }
+
+    .thumb__inner {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding-left: 6.25vw;   /* 120px */
+    }
+
+    /* 02 / Redesign */
+    .thumb__label {
+      position: absolute;
+      top: 8.6vw;             /* 165px */
+      color: #000;
+      line-height: normal;    /* Auto */
+    }
+    /* 02 : Domine Regular 18 */
+    .thumb__label .num  { display: block; font-family: 'Domine', serif; font-size: 0.9375vw; font-weight: 400; letter-spacing: 0; }
+    /* Redesign : Playfair Display Medium 22, -2% */
+    .thumb__label .name { display: block; font-family: 'Playfair Display', serif; font-size: 1.146vw; font-weight: 500; letter-spacing: -0.02em; }
+
+    /* 메인 타이틀 */
+    .thumb__title {
+      position: absolute;
+      top: 13.1vw;            /* 252px */
+      /* Playfair Display Bold 38 · 130% · -1.5% (한글은 Playfair에 글자가 없어 Pretendard로 표시) */
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: 1.979vw;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: #000;
+    }
+
+    /* 설명 */
+    .thumb__desc {
+      position: absolute;
+      top: 20.2vw;            /* 388px */
+      /* Pretendard Regular 20 · 160% · -5.5% */
+      font-family: 'Pretendard', sans-serif;
+      font-size: 1.042vw;
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: -0.055em;
+      color: #000;
+    }
+
+    /* 프로젝트 정보 */
+    .thumb__info {
+      position: absolute;
+      top: 40.4vw;            /* 776px */
+      left: 7.05vw;           /* 135px */
+      display: grid;
+      grid-template-columns: 6.9vw auto;   /* 라벨 폭 132px */
+      row-gap: 0.52vw;        /* 시안 행 간격 45px */
+      font-family: 'Pretendard', sans-serif;
+      font-size: 1.146vw;     /* 22px */
+      line-height: 1.6;       /* 160% */
+      letter-spacing: 0;
+      color: #000;
+    }
+    .thumb__info dt { font-weight: 600; }   /* SemiBold 22 */
+    .thumb__info dd { font-weight: 400; }   /* Regular 22 */
+    .thumb__info dd span { display: block; margin-top: 0; }   /* 시안: 바로 아래 줄 */
+
+    /* ===== 등장 애니메이션 =====
+       이미지 로드가 끝나면 .is-loaded 클래스가 붙고,
+       배경 → 글자 순으로 한 흐름처럼 자연스럽게 나타남 */
+    .thumb__label, .thumb__title, .thumb__desc, .thumb__info {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .thumb.is-loaded .thumb__bg {
+      animation: bgIn 1.8s cubic-bezier(.25,.6,.3,1) forwards;
+    }
+    .thumb.is-loaded .thumb__label,
+    .thumb.is-loaded .thumb__title,
+    .thumb.is-loaded .thumb__desc,
+    .thumb.is-loaded .thumb__info {
+      animation: fadeUp 1s cubic-bezier(.2,.7,.3,1) forwards;
+    }
+    /* 배경이 절반쯤 떠오를 때 글자가 이어서 등장 */
+    .thumb.is-loaded .thumb__label { animation-delay: 0.6s; }
+    .thumb.is-loaded .thumb__title { animation-delay: 0.75s; }
+    .thumb.is-loaded .thumb__desc  { animation-delay: 0.9s; }
+    .thumb.is-loaded .thumb__info  { animation-delay: 1.05s; }
+
+    @keyframes bgIn   { to { opacity: 1; transform: scale(1); } }
+    @keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+    /* ===== Section 02 : Overview ===== */
+    .overview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2576 / 1275;   /* 시안 비율 */
+      background: #f6fbfe;
+      overflow: hidden;
+    }
+
+    .overview__text {
+      position: absolute;
+      top: 17.1vw;            /* 328px */
+      left: 6.25vw;           /* 120px */
+      z-index: 1;
+    }
+
+    .overview__title {
+      font-family: 'Noto Serif', serif;   /* Noto Serif Bold 34 · 150% · 0% */
+      font-size: 1.771vw;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0;
+      color: #004f9e;
+    }
+
+    .overview__desc {
+      margin-top: 0.34vw;
+      font-family: 'Pretendard', sans-serif;   /* Regular 16 · 200% · -1.5% */
+      font-size: 0.833vw;
+      font-weight: 400;
+      line-height: 2;
+      letter-spacing: -0.015em;
+      color: #000;
+    }
+
+    .overview__mockup {
+      position: absolute;
+      top: 0.57vw;
+      left: 40.57vw;
+      width: 59.375vw;        /* 시안 1140px */
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* ===== Section 03 : Problems ===== */
+    .problems {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2576 / 1299;   /* 시안 비율 */
+      background: #fff;
+      padding-top: 4.4vw;
+      text-align: center;
+    }
+
+    .problems__label {
+      font-family: 'Noto Serif', serif;   /* Bold 22 · 150% · -1% */
+      font-size: 1.146vw;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: #004f9e;
+    }
+
+    .problems__title {
+      margin-top: 1.38vw;
+      font-family: 'Pretendard', sans-serif;   /* SemiBold 30 · Auto · -2% */
+      font-size: 1.5625vw;
+      font-weight: 600;
+      line-height: 1.2;      /* Auto (Pretendard 기본 행간) */
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+
+    .problems__desc {
+      margin-top: 1.21vw;
+      font-family: 'Pretendard', sans-serif;   /* Regular 18 · 140% · -2% · 가운데 정렬 */
+      font-size: 0.9375vw;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      text-align: center;
+      color: #000;
+    }
+
+    .problems__list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 23.4vw);
+      gap: 1.32vw;
+      justify-content: center;
+      margin-top: 4.2vw;
+    }
+
+    .problems__card {
+      height: 26.67vw;
+      border: 1px solid var(--main);
+      padding-top: 6.78vw;
+    }
+
+    .problems__num {
+      display: block;
+      font-family: 'Pretendard', sans-serif;   /* SemiBold 20 · Auto · -2% */
+      font-size: 1.042vw;
+      font-weight: 600;
+      line-height: 1.2;      /* Auto (Pretendard 기본 행간) */
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+
+    .problems__card h4 {
+      margin-top: 1.64vw;
+      font-family: 'Pretendard', sans-serif;   /* Bold 26 · Auto · -2% */
+      font-size: 1.354vw;
+      font-weight: 700;
+      line-height: 1.2;      /* Auto (Pretendard 기본 행간) */
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+
+    .problems__card p {
+      margin-top: 3.69vw;
+      font-family: 'Pretendard', sans-serif;   /* Medium 22 · 150% · -2% */
+      font-size: 1.146vw;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+
+    /* ===== Section 04 : Pain Point ===== */
+    .pain {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2576 / 1154;   /* 시안 비율 */
+      background: #fff;
+      padding: 4.4vw 0 0 9vw;
+    }
+
+    .pain__label {
+      font-family: 'Noto Serif', serif;   /* Bold 26 · 150% · -1% */
+      font-size: 1.354vw;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: #004f9e;
+    }
+
+    .pain__title {
+      margin-top: 1.38vw;
+      font-family: 'Pretendard', sans-serif;   /* SemiBold 28 · Auto · -2% */
+      font-size: 1.458vw;
+      font-weight: 600;
+      line-height: 1.2;      /* Auto (Pretendard 기본 행간) */
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+
+    .pain__desc {
+      margin-top: 0.74vw;
+      font-family: 'Pretendard', sans-serif;   /* Regular 18 · 140% · -2% */
+      font-size: 0.9375vw;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+
+    .pain__compare {
+      display: grid;
+      grid-template-columns: 39.3vw 39.4vw;
+      column-gap: 3.2vw;
+      margin-top: 4.47vw;
+    }
+
+    .pain__head {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.17vw;      /* 22px */
+      line-height: 1.4vw;     /* As-is / To-be 제목 높이를 같게 맞춰 박스 줄이 나란히 */
+      margin-bottom: 1.4vw;
+    }
+    /* As-is : Noto Serif Medium 20 · Auto · -1% */
+    .pain__col--asis .pain__head {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.042vw;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #000;
+    }
+    /* To-be : Noto Serif Bold 20 · Auto · -1% */
+    .pain__col--tobe .pain__head {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.042vw;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #004f9e;
+    }
+
+    .pain__list { list-style: none; display: grid; row-gap: 1.9vw; }
+
+    .pain__pill {
+      height: 4.35vw;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1vw;         /* 19px */
+      letter-spacing: -0.03em;
+      color: #111;
+      white-space: nowrap;
+    }
+    /* As-is 박스 : 흰 배경 · 1px #A4A4A4 (안쪽) · 라운드 50 / Pretendard Regular 20 · Auto · -2% */
+    .pain__col--asis .pain__pill {
+      background: #fff;
+      border: 1px solid #a4a4a4;
+      border-radius: 2.604vw;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 1.042vw;
+      font-weight: 400;
+      line-height: normal;
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+    /* To-be 박스 : #CDE9F9 · 라운드 50 / Pretendard SemiBold 20 · Auto · -2% */
+    .pain__col--tobe .pain__pill {
+      background: #cde9f9;
+      border-radius: 2.604vw;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 1.042vw;
+      font-weight: 600;
+      line-height: normal;
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+
+    /* To-be 알약은 왼쪽(As-is 쪽)에서 밀려 들어오듯 */
+    .pain__col--tobe .pain__pill.reveal { transform: translateX(-40px); }
+    .pain__col--tobe .pain__pill.reveal.is-visible { transform: none; }
+
+    /* ===== Section 05 : Design System ===== */
+    .ds {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2576 / 1132;   /* 시안 비율 */
+      background: #fff;
+      padding-top: 4.9vw;
+    }
+
+    .ds__label {
+      text-align: center;
+      font-family: 'Noto Serif', serif;   /* Bold 26 · 150% · -1% */
+      font-size: 1.354vw;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: #004f9e;
+    }
+
+    .ds__body {
+      display: grid;
+      grid-template-columns: 33.7vw 32.2vw;
+      margin: 6.74vw 0 0 17.3vw;
+    }
+
+    /* Typography / Color : Noto Serif Bold 22 · 150% · 0% */
+    .ds__heading {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.146vw;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0;
+      color: #000;
+    }
+
+    /* Typography */
+    .ds__serif {                 /* Noto Serif Display Medium 34 · 150% · -2% */
+      margin-top: 2.2vw;
+      font-family: 'Noto Serif Display', serif;
+      font-size: 1.771vw;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+    .ds__serif-sample {          /* Noto Serif Display Medium 22 · Auto · 3% */
+      margin-top: 2.2vw;
+      font-family: 'Noto Serif Display', serif;
+      font-size: 1.146vw;
+      font-weight: 500;
+      line-height: normal;
+      letter-spacing: 0.03em;
+      color: #000;
+    }
+    .ds__sans {                  /* Pretendard Medium 34 · 150% · -2% */
+      margin-top: 4.3vw;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 1.771vw;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+    .ds__sans-sample {           /* Pretendard Medium 22 · 160% · -2% */
+      margin-top: 1.7vw;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 1.146vw;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+
+    /* Color */
+    .ds__swatches { margin-top: 0.68vw; display: grid; row-gap: 0.58vw; }
+    .ds__sub-row  { display: grid; grid-template-columns: 1fr 1fr; border-radius: 0.3vw; overflow: hidden; }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.95vw 1.25vw 1.05vw;
+    }
+    .swatch--main { height: 10.35vw; border-radius: 0.3vw; background: #004f9e; color: #fff; }
+    .swatch--sub1 { height: 8.95vw; background: #cde9f9; color: #004f9e; }
+    .swatch--sub2 { height: 8.95vw; background: #6ecff6; color: #000; }
+
+    .swatch__name {              /* Noto Serif Medium 18 · Auto · -1% */
+      font-family: 'Noto Serif', serif;
+      font-size: 0.9375vw;
+      font-weight: 500;
+      line-height: normal;
+      letter-spacing: -0.01em;
+    }
+    .swatch__hex {               /* Pretendard Medium 16 · 150% · 0% */
+      font-family: 'Pretendard', sans-serif;
+      font-size: 0.833vw;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    /* ===== Section 06 : Mockup (iMac) =====
+       화면 전체 폭 이미지. 스크롤로 들어오면 살짝 확대된 상태에서 제자리로 */
+    .mockup {
+      width: 100%;
+      overflow: hidden;
+      background: #e3eefa;
+    }
+    .mockup__img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .mockup__img.reveal { transform: scale(1.06); transition-duration: 1.6s; }
+    .mockup__img.reveal.is-visible { transform: none; }
+
+    /* ===== Section 07 : Main Page =====
+       기준 시안 3840px → vw 환산 (px / 38.4) */
+    .mainpage {
+      width: 100%;
+      background: #fff;
+      padding: 3.92vw 0 5.7vw;   /* 라벨 행간 150% 반영해 시안 위치에 맞춤 */
+    }
+    .mainpage__label {
+      text-align: center;
+      font-family: 'Noto Serif', serif;   /* Bold 34 · 150% · -2% */
+      font-size: 1.771vw;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: #004f9e;
+    }
+    .mainpage__body {
+      position: relative;
+      margin-top: 3.6vw;
+    }
+    .mainpage__shot {
+      width: 45.3vw;
+      margin-left: 12.4vw;
+      box-shadow: 0.21vw 0 0.31vw rgba(0, 0, 0, 0.28);   /* 시안: 오른쪽 회색 그림자 */
+    }
+    .mainpage__shot img { display: block; width: 100%; height: auto; }
+
+    /* 설명: 가로선은 제목 가운데 높이에 맞춤 */
+    /* 설명 주석: 화면 캡처 오른쪽 끝에서 뻗는 가로선 + 선 높이에 맞춘 제목 (Figma 최종안) */
+    .anno {
+      position: absolute;
+      left: 55.47vw;          /* 1065px — 캡처 오른쪽 끝 */
+      width: 36vw;
+      height: 7vw;
+      z-index: 1;
+    }
+    .anno__line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 11.15vw;         /* 214px (1065 → 1279) */
+      border-top: 1px solid #000;
+    }
+    .anno__title {
+      position: absolute;
+      top: 0;
+      left: 12.66vw;          /* 1308px */
+      transform: translateY(-50%);   /* 제목 가운데를 선 높이에 */
+      font-family: 'Noto Serif', serif;   /* SemiBold 22 · 150% · -2% */
+      font-size: 1.146vw;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: #111;
+    }
+    .anno__desc {
+      position: absolute;
+      top: 2.19vw;            /* 선에서 42px 아래 */
+      left: 12.66vw;
+      font-family: 'Pretendard', sans-serif;   /* Medium 18 · 140% · -2% */
+      font-size: 0.9375vw;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: #333;
+    }
+
+    .anno.reveal { opacity: 1; transform: none; }
+    .anno.reveal .anno__line {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.7s cubic-bezier(.65,0,.35,1);
+    }
+    .anno.reveal .anno__title,
+    .anno.reveal .anno__desc {
+      opacity: 0;
+      translate: -1.2vw 0;
+      transition: opacity 0.7s ease, translate 0.7s cubic-bezier(.2,.7,.3,1);
+    }
+    .anno.reveal .anno__title { transition-delay: 0.55s; }
+    .anno.reveal .anno__desc  { transition-delay: 0.75s; }
+
+    .anno.reveal.is-visible .anno__line { clip-path: inset(0 0 0 0); }
+    .anno.reveal.is-visible .anno__title,
+    .anno.reveal.is-visible .anno__desc { opacity: 1; translate: 0 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anno.reveal .anno__line { clip-path: none; transition: none; }
+      .anno.reveal .anno__title, .anno.reveal .anno__desc { opacity: 1; translate: 0 0; transition: none; }
+    }
+
+    /* 스크롤 등장 애니메이션 (화면에 들어오면 .is-visible 추가) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s cubic-bezier(.2,.7,.3,1), transform 1s cubic-bezier(.2,.7,.3,1);
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal--d1 { transition-delay: 0.15s; }
+    .reveal--d2 { transition-delay: 0.3s; }
+    .reveal--d3 { transition-delay: 0.45s; }
+    .reveal--d4 { transition-delay: 0.6s; }
+
+    /* 목업은 살짝 대각선에서 떠오르듯 */
+    .overview__mockup.reveal { transform: translate(40px, 40px); transition-duration: 1.4s; }
+    .overview__mockup.reveal.is-visible { transform: none; }
+
+    /* 모션 줄이기 설정 사용자 배려 */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .thumb__bg, .thumb__label, .thumb__title, .thumb__desc, .thumb__info {
+        animation: none !important; opacity: 1; transform: none;
+      }
+    }
+
+
+    /* =========================================================
+       반응형 (Responsive)
+       · 1025px~ : 1920 시안 vw 비율 유지 (1025~1439px는 설명 글자 최소 크기 보장)
+       · ~1024px : 절대 위치 → 흐름 레이아웃, 화면 캡처와 설명을 번갈아 배치
+       · ~767px  : 1단 구성
+       ========================================================= */
+    @media (min-width: 1025px) and (max-width: 1439px) {
+      .anno__title { font-size: max(1.146vw, 14px); }
+      .anno__desc  { font-size: max(0.9375vw, 12px); }
+    }
+
+    @media (max-width: 1024px) {
+      :root { --gutter: clamp(20px, 5vw, 48px); --sec: clamp(56px, 10vw, 96px); }
+      br { display: none; }                          /* 시안용 강제 줄바꿈 해제 → 화면 폭에 맞춰 자연스럽게 줄바꿈 */
+      .thumb__info br, .thumb__title br { display: inline; }
+
+      /* 01 Thumbnail : 글 → 이미지 */
+      .thumb { aspect-ratio: auto; display: flex; flex-direction: column; }
+      .thumb__bg { position: relative; inset: auto; order: 2; aspect-ratio: 16 / 10; background-position: 70% center; }
+      .thumb__inner { position: relative; inset: auto; padding: calc(var(--sec) * .8) var(--gutter) calc(var(--sec) * .6); }
+      .thumb__label, .thumb__title, .thumb__desc, .thumb__info { position: static; }
+      .thumb__label .num  { font-size: 14px; }
+      .thumb__label .name { font-size: 17px; }
+      .thumb__title { margin-top: 20px; font-size: clamp(24px, 4.4vw, 38px); }
+      .thumb__desc  { margin-top: 16px; font-size: clamp(15px, 2vw, 18px); max-width: 640px; }
+      .thumb__info  { margin-top: 28px; grid-template-columns: 96px auto; row-gap: 6px; font-size: 15px; }
+
+      /* 02 Overview */
+      .overview { aspect-ratio: auto; padding: var(--sec) var(--gutter); }
+      .overview__text { position: static; }
+      .overview__title { font-size: clamp(22px, 3.4vw, 30px); }
+      .overview__desc { margin-top: 12px; font-size: 15px; line-height: 1.8; max-width: 720px; }
+      .overview__mockup { position: static; width: 100%; margin-top: 32px; }
+
+      /* 03 Problems */
+      .problems { aspect-ratio: auto; padding: var(--sec) var(--gutter); }
+      .problems__label { font-size: 17px; }
+      .problems__title { margin-top: 12px; font-size: clamp(20px, 3.2vw, 28px); line-height: 1.35; }
+      .problems__desc { margin-top: 12px; font-size: 15px; line-height: 1.6; }
+      .problems__list { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
+      .problems__card { height: auto; padding: 36px 18px; }
+      .problems__num { font-size: 15px; }
+      .problems__card h4 { margin-top: 12px; font-size: clamp(16px, 2.2vw, 20px); }
+      .problems__card p { margin-top: 16px; font-size: 14.5px; line-height: 1.6; }
+
+      /* 04 Pain Point : As-is / To-be 위아래 */
+      .pain { aspect-ratio: auto; padding: var(--sec) var(--gutter); }
+      .pain__label { font-size: 19px; }
+      .pain__title { margin-top: 12px; font-size: clamp(19px, 3vw, 26px); line-height: 1.35; }
+      .pain__desc { margin-top: 10px; font-size: 15px; line-height: 1.6; }
+      .pain__compare { grid-template-columns: 1fr; row-gap: 40px; margin-top: 36px; }
+      .pain__head,
+      .pain__col--asis .pain__head,
+      .pain__col--tobe .pain__head { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+      .pain__list { row-gap: 12px; }
+      .pain__col--asis .pain__pill,
+      .pain__col--tobe .pain__pill {
+        height: auto; min-height: 52px; padding: 12px 24px;
+        border-radius: 999px; font-size: 14.5px; line-height: 1.45;
+        white-space: normal; text-align: center;
+      }
+      .pain__col--tobe .pain__pill.reveal { transform: translateY(20px); }
+
+      /* 05 Design System */
+      .ds { aspect-ratio: auto; padding: var(--sec) var(--gutter); }
+      .ds__label { font-size: 19px; }
+      .ds__body { grid-template-columns: 1fr 1fr; gap: 40px; margin: 40px 0 0; }
+      .ds__heading { font-size: 17px; }
+      .ds__serif, .ds__sans { margin-top: 18px; font-size: clamp(22px, 3.2vw, 30px); }
+      .ds__serif-sample, .ds__sans-sample { margin-top: 10px; font-size: 16px; }
+      .ds__sans { margin-top: 32px; }
+      .ds__swatches { margin-top: 14px; row-gap: 8px; }
+      .swatch { padding: 14px 18px; }
+      .swatch--main { height: 120px; border-radius: 6px; }
+      .swatch--sub1, .swatch--sub2 { height: 100px; }
+      .ds__sub-row { border-radius: 6px; }
+      .swatch__name { font-size: 15px; }
+      .swatch__hex  { font-size: 14px; }
+
+      /* 07 Main Page : 화면 캡처 → 해당 설명 순서로 번갈아 배치 */
+      .mainpage { padding: var(--sec) 0; }
+      .mainpage__label { font-size: clamp(22px, 3.4vw, 30px); }
+      .mainpage__body { display: flex; flex-direction: column; margin-top: 32px; padding: 0 var(--gutter); }
+      .mainpage__shot { display: contents; }
+      .mainpage__shot img { width: 100%; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+      .anno { position: static; width: auto; height: auto; padding: 20px 0 44px; }
+      .anno__line { position: static; display: block; width: 40px; margin-bottom: 14px; border-top-width: 2px; border-color: var(--main); }
+      .anno__title, .anno__desc { position: static; transform: none; white-space: normal; }
+      .anno__title { font-size: 18px; }
+      .anno__desc { margin-top: 6px; font-size: 15px; line-height: 1.6; }
+      .mainpage__shot img:nth-child(1) { order: 2; }
+      .mainpage__body > .anno:nth-child(2) { order: 3; }
+      .mainpage__shot img:nth-child(2) { order: 4; }
+      .mainpage__body > .anno:nth-child(3) { order: 5; }
+      .mainpage__shot img:nth-child(3) { order: 6; }
+      .mainpage__body > .anno:nth-child(4) { order: 7; }
+      .mainpage__shot img:nth-child(4) { order: 8; }
+      .mainpage__body > .anno:nth-child(5) { order: 9; }
+      .mainpage__shot img:nth-child(5) { order: 10; }
+      .mainpage__body > .anno:nth-child(6) { order: 11; }
+      .mainpage__shot img:nth-child(6) { order: 12; }
+      .mainpage__body > .anno:nth-child(7) { order: 13; }
+      .mainpage__shot img:nth-child(7) { order: 14; }
+      .mainpage__body > .anno:nth-child(8) { order: 15; }
+      .mainpage__shot img:nth-child(8) { order: 16; }
+      .mainpage__body > .anno:nth-child(9) { order: 17; }
+      .mainpage__shot img:nth-child(9) { order: 18; }
+      .mainpage__body > .anno:nth-child(10) { order: 19; }
+      .mainpage__shot img:nth-child(10) { order: 20; }
+      .mainpage__body > .anno:nth-child(11) { order: 21; }
+      .mainpage__shot img:nth-child(11) { order: 22; }
+      .mainpage__body > .anno:nth-child(12) { order: 23; }
+      .mainpage__shot img:nth-child(12) { order: 24; }
+      .mainpage__body > .anno:nth-child(13) { order: 25; }
+      .mainpage__shot img:nth-child(13) { order: 26; }
+      .mainpage__body > .anno:nth-child(14) { order: 27; }
+    }
+
+    @media (max-width: 767px) {
+      .thumb__bg { aspect-ratio: 4 / 5; background-position: 64% center; }
+      .problems__list { grid-template-columns: 1fr; }
+      .problems__card { padding: 28px 20px; }
+      .ds__body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Section 01 : Thumbnail ===== -->
+  <section class="thumb">
+    <div class="thumb__bg" aria-hidden="true"></div>
+    <div class="thumb__inner">
+
+      <p class="thumb__label">
+        <span class="num">02</span>
+        <span class="name">Redesign</span>
+      </p>
+
+      <h1 class="thumb__title">
+        맞춤형 탐색으로 <br />
+        깊이를 더한<span class="en">, Torriden</span>
+      </h1>
+
+      <p class="thumb__desc">
+        복잡했던 제품 분류와 단절된 콘텐츠 흐름을 정돈하여 <br />
+        피부 고민별 탐색 접근성을 높이고 효능 정보와 리뷰의 <br />
+        연계로 고객의 신속한 구매 판단을 유도하도록 개선했습니다
+      </p>
+
+      <dl class="thumb__info">
+        <dt>Scope</dt>   <dd>Web Design</dd>
+        <dt>Project</dt> <dd>Personal 100%</dd>
+        <dt>Date</dt>    <dd>2026.04 ~ 2026.06</dd>
+        <dt>Program</dt> <dd>Figma, Photoshop<span>ChatGPT, Gemini</span></dd>
+      </dl>
+
+    </div>
+  </section>
+
+  <!-- ===== Section 02 : Overview ===== -->
+  <section class="overview">
+    <div class="overview__text">
+      <h2 class="overview__title reveal">OVERVIEW</h2>
+      <p class="overview__desc reveal reveal--d1">
+        토리든은 피부 고민에 맞춘 성분과 흡수 설계를 바탕으로 제품을 제안하는 스킨케어 브랜드입니다 <br />
+        복잡한 메뉴 구조와 불명확한 상품 구분을 개선해 제품 탐색 편의성을 높이고, 베스트·신제품·피부 <br />
+        고민별 케어·프로모션·리뷰를 체계적인 흐름으로 구성했습니다. 라인별 컬러와 정돈된 레이아웃을 <br />
+        활용해 브랜드 아이덴티티와 가독성을 강화했습니다
+      </p>
+    </div>
+
+    <img loading="lazy" decoding="async" class="overview__mockup reveal reveal--d2"
+         src="images/overview_mockup.jpg"
+         alt="토리든 리디자인 메인 화면이 띄워진 노트북과 상세 페이지 목업" />
+  </section>
+
+  <!-- ===== Section 03 : Problems ===== -->
+  <section class="problems">
+    <h2 class="problems__label reveal">Problems</h2>
+    <h3 class="problems__title reveal reveal--d1">복잡한 탐색 구조로 흐려지는 브랜드 경험</h3>
+    <p class="problems__desc reveal reveal--d1">
+      제품 분류와 정보 우선순위가 명확하지 않아 원하는 상품을 빠르게 찾기 어렵고 <br />
+      섹션 간 연결이 부족해 자연스러운 탐색 흐름이 이어지지 않습니다
+    </p>
+
+    <ul class="problems__list">
+      <li class="problems__card reveal reveal--d1">
+        <span class="problems__num">01</span>
+        <h4>복잡한 제품 탐색 구조</h4>
+        <p>하위 메뉴와 제품 분류가 복잡해 사용자가 <br />원하는 라인이나 제품을 빠르게 찾기 어렵습니다</p>
+      </li>
+      <li class="problems__card reveal reveal--d2">
+        <span class="problems__num">02</span>
+        <h4>부족한 상품 비교 정보</h4>
+        <p>베스트 제품, 고민별 추천, 리뷰가 구분되지 않아 <br />구매 판단에 필요한 정보를 비교하기 어렵습니다</p>
+      </li>
+      <li class="problems__card reveal reveal--d3">
+        <span class="problems__num">03</span>
+        <h4>일관성 없는 브랜드 경험</h4>
+        <p>섹션마다 컬러와 레이아웃의 분위기가 <br />달라 라인별 특징이 잘 전달되지 않습니다</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== Section 04 : Pain Point ===== -->
+  <section class="pain">
+    <h2 class="pain__label reveal">Pain Point</h2>
+    <h3 class="pain__title reveal reveal--d1">흩어진 정보에서 명확한 탐색 경험으로</h3>
+    <p class="pain__desc reveal reveal--d1">
+      복잡했던 제품 분류와 단절된 콘텐츠 흐름을 정리해 사용자가 <br />
+      원하는 제품과 핵심 정보를 빠르게 찾도록 개선했습니다
+    </p>
+
+    <div class="pain__compare">
+      <div class="pain__col pain__col--asis">
+        <h4 class="pain__head reveal">As-is</h4>
+        <ul class="pain__list">
+          <li class="pain__pill reveal">복잡한 분류로 원하는 제품 탐색이 어려움</li>
+          <li class="pain__pill reveal reveal--d1">베스트와 추천 상품의 구분이 불명확함</li>
+          <li class="pain__pill reveal reveal--d2">섹션 간 연결이 약해 탐색 흐름이 끊김</li>
+        </ul>
+      </div>
+      <div class="pain__col pain__col--tobe">
+        <h4 class="pain__head reveal reveal--d2">To-be</h4>
+        <ul class="pain__list">
+          <li class="pain__pill reveal reveal--d2">브랜드 라인·제품 유형·피부 고민별로 탐색 기준을 구분해 접근성 강화</li>
+          <li class="pain__pill reveal reveal--d3">베스트·신제품·추천 제품을 명확히 구분하고 핵심 효능과 특징을 함께 제공</li>
+          <li class="pain__pill reveal reveal--d4">제품 소개부터 피부 고민별 추천, 프로모션, 리뷰까지 자연스러운 구매 흐름으로 구성</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section 05 : Design System ===== -->
+  <section class="ds">
+    <h2 class="ds__label reveal">Design System</h2>
+
+    <div class="ds__body">
+      <div class="ds__type">
+        <h3 class="ds__heading reveal">Typography</h3>
+        <p class="ds__serif reveal reveal--d1">Noto Serif display</p>
+        <p class="ds__serif-sample reveal reveal--d1">YOUR SKIN IS OUR PLANET</p>
+        <p class="ds__sans reveal reveal--d2">Pretendard</p>
+        <p class="ds__sans-sample reveal reveal--d2">
+          피부를 위한 선택이 환경을 위한 선택이 되도록, <br />
+          토리든은 피부와 지구를 함께 생각합니다
+        </p>
+      </div>
+
+      <div class="ds__color">
+        <h3 class="ds__heading reveal">Color</h3>
+        <div class="ds__swatches">
+          <div class="swatch swatch--main reveal reveal--d1">
+            <span class="swatch__name">Main</span>
+            <span class="swatch__hex">#004F9E</span>
+          </div>
+          <div class="ds__sub-row">
+            <div class="swatch swatch--sub1 reveal reveal--d2">
+              <span class="swatch__name">Sub 1</span>
+              <span class="swatch__hex">#CDE9F9</span>
+            </div>
+            <div class="swatch swatch--sub2 reveal reveal--d3">
+              <span class="swatch__name">Sub 2</span>
+              <span class="swatch__hex">#6ECFF6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section 06 : Mockup ===== -->
+  <section class="mockup">
+    <img loading="lazy" decoding="async" class="mockup__img reveal"
+         src="images/imac_mockup.jpg"
+         alt="토리든 리디자인 프로모션 화면이 띄워진 아이맥 목업" />
+  </section>
+
+  <!-- ===== Section 07 : Main Page ===== -->
+  <section class="mainpage">
+    <h2 class="mainpage__label reveal">Main Page</h2>
+
+    <div class="mainpage__body">
+      <!-- 메인 페이지 전체 화면 (구간별로 잘라 lazy 로딩) -->
+      <div class="mainpage__shot">
+        <img src="images/main/main_01.jpg" alt="메인 페이지 – 메인 배너 영역" loading="lazy" />
+        <img src="images/main/main_02.jpg" alt="메인 페이지 – 베스트 고객 픽 영역" loading="lazy" />
+        <img src="images/main/main_03.jpg" alt="메인 페이지 – 신제품 영역" loading="lazy" />
+        <img src="images/main/main_04.jpg" alt="메인 페이지 – 제품 라인업 영역" loading="lazy" />
+        <img src="images/main/main_05.jpg" alt="메인 페이지 – 스킨케어 영역" loading="lazy" />
+        <img src="images/main/main_06.jpg" alt="메인 페이지 – 피부 고민별 케어 영역" loading="lazy" />
+        <img src="images/main/main_07.jpg" alt="메인 페이지 – 프로모션 배너 영역" loading="lazy" />
+        <img src="images/main/main_08.jpg" alt="메인 페이지 – 이벤트 영역" loading="lazy" />
+        <img src="images/main/main_09.jpg" alt="메인 페이지 – 브랜드 가치 영역" loading="lazy" />
+        <img src="images/main/main_10.jpg" alt="메인 페이지 – 위드 토리든 영역" loading="lazy" />
+        <img src="images/main/main_11.jpg" alt="메인 페이지 – 베스트 리뷰 영역" loading="lazy" />
+        <img src="images/main/main_12.jpg" alt="메인 페이지 – 고객지원 영역" loading="lazy" />
+        <img src="images/main/main_13.jpg" alt="메인 페이지 – 푸터 영역" loading="lazy" />
+      </div>
+
+      <!-- 구간별 설명 (top 값 = 해당 구간 위치) -->
+      <div class="anno reveal" style="top:5.44vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Main Banner</h4>
+        <p class="anno__desc">슬라이드 형식의 캠페인 테마별 오브제 연출로 <br />토리든의 맑고 촉촉한 브랜드 경험과 시각적 <br />몰입감을 직관적으로 전달하도록 했습니다</p>
+      </div>
+      <div class="anno reveal" style="top:26.49vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Best Customer Pick</h4>
+        <p class="anno__desc">슬라이드 구조와 청량한 비주얼로 베스트셀러 <br />라인업을 한눈에 탐색하고 토리든의 수분·보습 <br />가치를 보여주도록 제작했습니다</p>
+      </div>
+      <div class="anno reveal" style="top:47.37vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">New Item</h4>
+        <p class="anno__desc">핵심 정보와 슬라이드 갤러리를 좌우로 배치해 <br />신제품의 비주얼과 할인 혜택을 직관적이고 <br />감각적으로 탐색하도록 연출했습니다</p>
+      </div>
+      <div class="anno reveal" style="top:66.64vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Product Line-up</h4>
+        <p class="anno__desc">호버 및 클릭 인터랙션을 통해 라인별 키워드와 <br />시그니처 비주얼을 입체적으로 보여주며 <br />탐색의 재미와 몰입감을 높였습니다</p>
+      </div>
+      <div class="anno reveal" style="top:89.82vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Skin Care</h4>
+        <p class="anno__desc">카테고리 탭과 모델 비주얼을 대조 배치해 <br />스킨케어 라인업의 신속한 탐색과 시각적 <br />안정감을 동시에 전달하도록 했습니다</p>
+      </div>
+      <div class="anno reveal" style="top:111.12vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Care by Skin Concern</h4>
+        <p class="anno__desc">스크롤 동작에 맞춰 테마 컬러와 3D 텍스처를 <br />단계별로 노출해 피부 고민별 제품을 생동감 <br />있고 직관적으로 탐색하도록 구현했습니다</p>
+      </div>
+      <div class="anno reveal" style="top:128.04vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Promotion Banner</h4>
+        <p class="anno__desc">텍스처, 곡선 프레임을 활용해 선크림의 <br />촉촉함을 직관적으로 전달하였습니다</p>
+      </div>
+      <div class="anno reveal" style="top:139.61vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Event</h4>
+        <p class="anno__desc">슬라이드 배너와 감각적인 화보 컷, 직관적인 <br />버튼으로 이벤트 흥미를 유발해 상세 페이지 <br />유입을 유도하는 프로모션 섹션입니다</p>
+      </div>
+      <div class="anno reveal" style="top:161.33vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Brand Value</h4>
+        <p class="anno__desc">인터랙션을 통해 브랜드 핵심 가치를 단계별로 <br />전환하며 토리든의 친환경 철학과 진정성을 <br />감각적으로 전달하도록 설계했습니다</p>
+      </div>
+      <div class="anno reveal" style="top:183.56vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">With Torriden</h4>
+        <p class="anno__desc">회원 혜택과 오프라인 매장 정보를 한눈에 <br />파악하고 관련 페이지로 빨리 이동하도록 <br />유도한 혜택 안내 섹션입니다</p>
+      </div>
+      <div class="anno reveal" style="top:204.92vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Best Review</h4>
+        <p class="anno__desc">카드 형태의 레이아웃으로 실사용 후기와 별점 <br />해시태그를 정돈해 가독성과 신뢰도를 높이고 <br />전체 리뷰로의 빠른 이동을 유도했습니다</p>
+      </div>
+      <div class="anno reveal" style="top:223.21vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Customer Support</h4>
+        <p class="anno__desc">좌측 탭 메뉴와 둥근 카드의 레이아웃을 통해 <br />주요 CS 콘텐츠를 카테고리별로 쉽고 빠르게 <br />탐색하도록 최적화한 고객지원 섹션입니다</p>
+      </div>
+      <div class="anno reveal" style="top:243.15vw">
+        <span class="anno__line"></span>
+        <h4 class="anno__title">Footer</h4>
+        <p class="anno__desc">브랜드 로고와 밝은 수분감 톤을 적용해 <br />정체성을 강조하고, 사이트 메뉴와 법적 <br />정보를 정돈해 접근성을 높였습니다</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 스크롤 등장: 요소가 화면에 20% 이상 들어오면 .is-visible 추가
+    (function () {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    })();
+  </script>
+
+  <script>
+    // 배경 이미지를 미리 불러온 뒤 애니메이션 시작
+    // (이미지가 반쯤 그려진 상태로 페이드되는 현상 방지)
+    (function () {
+      const thumb = document.querySelector('.thumb');
+      const img = new Image();
+      const start = () => requestAnimationFrame(() => thumb.classList.add('is-loaded'));
+      img.onload = start;
+      img.onerror = start;
+      img.src = 'images/thumb_bg.jpg';
+      setTimeout(start, 2500); // 로딩이 너무 길면 그냥 시작
+    })();
+  </script>
+</body>
+</html>

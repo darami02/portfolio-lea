@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사뿐 Redesign</title>
+
+  <!-- Fonts: SUIT (한글/본문), Baskervville (영문 타이틀) — 스타일 가이드 기준
+       썸네일: Pretendard (한글), Domine · Playfair Display (영문) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:wght@400;500;600;700&family=Domine:wght@400&family=Playfair+Display:wght@500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/sappun.css" />
+  <!-- 스크롤 페이드업: JS가 켜져 있고 모션 줄이기 설정이 아닐 때만 숨겨 두었다가 보여줌 -->
+  <script>
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ===== 03 Redesign · 썸네일 ===== -->
+  <section class="sp-thumb" aria-labelledby="sp-thumb-title">
+    <div class="sp-thumb__bg" aria-hidden="true">
+      <img src="images/thumb-bg.jpg" alt="" />
+    </div>
+
+    <div class="sp-thumb__inner">
+      <header class="sp-thumb__head">
+        <span class="sp-thumb__num">03</span>
+        <span class="sp-thumb__label">Redesign</span>
+      </header>
+
+      <h2 class="sp-thumb__title" id="sp-thumb-title">
+        단조로운 화면을<br />
+        감성으로 채운, 사뿐
+      </h2>
+
+      <p class="sp-thumb__desc">
+        단순 배너 하나에 의존하던 기존 메인페이지의 한계를 넘어 감각적인<br />
+        베이지 톤과 다채로운 레이아웃으로 브랜딩 요소를 확장했으며<br />
+        비주얼 스토리텔링을 더해 고객이 쇼핑을 넘어 브랜드의<br />
+        고유한 미학에 몰입할 수 있도록 개선했습니다
+      </p>
+
+      <dl class="sp-thumb__meta">
+        <div class="sp-thumb__row">
+          <dt>Scope</dt>
+          <dd>Web Design</dd>
+        </div>
+        <div class="sp-thumb__row">
+          <dt>Project</dt>
+          <dd>Personal 100%</dd>
+        </div>
+        <div class="sp-thumb__row">
+          <dt>Date</dt>
+          <dd>2026.07 ~ 2026.08</dd>
+        </div>
+        <div class="sp-thumb__row">
+          <dt>Program</dt>
+          <dd>Figma, Photoshop <br />ChatGPT, Gemini</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== Overview ===== -->
+  <section class="sp-overview" aria-labelledby="sp-overview-title">
+    <div class="sp-overview__inner">
+      <span class="sp-overview__label">Overview</span>
+
+      <h2 class="sp-overview__title" id="sp-overview-title">
+        복잡한 탐색을 취향 중심의 경험으로, <strong>사뿐</strong>
+      </h2>
+
+      <p class="sp-overview__desc">
+        기존 사뿐 웹사이트의 복잡한 메뉴와 메인페이지 콘텐츠의 부족함을<br />
+        개선하여 제품 유형과 상황별 스타일을 기준으로 원하는 상품을 쉽게<br />
+        탐색하고 구매 판단까지 자연스럽게 이어지도록 설계했습니다
+      </p>
+
+      <img class="sp-overview__mockup"
+           src="images/overview-mockup.webp"
+           alt="사뿐 리디자인 메인페이지를 노트북과 화면 카드로 펼쳐 보여주는 목업" />
+    </div>
+  </section>
+
+  <!-- ===== Problems ===== -->
+  <section class="sp-problems" aria-labelledby="sp-problems-title">
+    <div class="sp-problems__inner">
+      <span class="sp-problems__label">Problems</span>
+
+      <h2 class="sp-problems__title" id="sp-problems-title">
+        불명확한 메뉴와 콘텐츠 부족으로 저하되는 구매 전환
+      </h2>
+
+      <p class="sp-problems__desc">
+        복잡한 탐색 구조와 부족한 콘텐츠로 인해 상품 발견부터<br />
+        구매 결정까지의 흐름이 원활하게 이어지지 않습니다
+      </p>
+
+      <ul class="sp-problems__list">
+        <li class="sp-problems__item">
+          <h3>복잡한 메뉴 구조</h3>
+          <p>
+            shop 메뉴의 선택지가 지나치게 많고<br />
+            상품 분류 기준이 일관되지 않아<br />
+            사용자가 원하는 제품을 빠르게<br />
+            찾기 어렵습니다
+          </p>
+        </li>
+        <li class="sp-problems__item">
+          <h3>메인페이지 콘텐츠 부족</h3>
+          <p>
+            메인페이지가 헤더와 영상, 푸터 중심으로만<br />
+            구성되어 있어 상품과 주요 콘텐츠를 충분히<br />
+            확인하기 어렵고 다음 탐색으로<br />
+            이어지는 동선도 부족합니다
+          </p>
+        </li>
+        <li class="sp-problems__item">
+          <h3>구매 판단의 정보와 연결 부족</h3>
+          <p>
+            상품 추천, 스타일링 콘텐츠, 실제 리뷰가<br />
+            유기적으로 연결되지 않아 상품 탐색 후<br />
+            비교와 구매 결정으로 이어지는<br />
+            흐름이 약합니다
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== As is / To be ===== -->
+  <section class="sp-compare" aria-label="As is, To be">
+    <div class="sp-compare__inner">
+      <span class="sp-compare__connector" aria-hidden="true"></span>
+
+      <div class="sp-compare__half sp-compare__half--asis">
+        <h2 class="sp-compare__label">As is</h2>
+        <p class="sp-compare__desc">
+          기존 사뿐 웹사이트는 복잡한 메뉴와 일관되지 않은 상품 분류로 원하는 제품을 빠르게<br />
+          찾지 못하고 메인페이지가 영상 중심으로 구성되어 상품과 주요 콘텐츠를 충분히 확인하기 어렵습니다
+        </p>
+        <ul class="sp-compare__circles">
+          <li class="sp-compare__circle">복잡한 상품 탐색</li>
+          <li class="sp-compare__circle">부족한 메인 콘텐츠</li>
+        </ul>
+      </div>
+
+      <div class="sp-compare__half sp-compare__half--tobe">
+        <h2 class="sp-compare__label">To be</h2>
+        <p class="sp-compare__desc">
+          상품 유형과 상황별 스타일을 기준으로 탐색 구조를 재정리하고<br />
+          콘텐츠를 단계적으로 배치해 상품 탐색부터 구매 판단까지 자연스럽게 이어지도록 개선했습니다
+        </p>
+        <ul class="sp-compare__circles">
+          <li class="sp-compare__circle">직관적인 탐색 구조</li>
+          <li class="sp-compare__circle">콘텐츠 중심 구매 흐름</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Design Style Guide ===== -->
+  <section class="sp-guide" aria-labelledby="sp-guide-title">
+    <div class="sp-guide__inner">
+      <h2 class="sp-guide__title" id="sp-guide-title">Design Style Guide</h2>
+
+      <!-- Font Style -->
+      <div class="sp-guide__font">
+        <h3 class="sp-guide__heading">Font Style</h3>
+        <p class="sp-guide__desc">
+          한글은 깔끔하고 안정적인 SUIT를 사용해 상품 정보의 가독성을 높였으며<br />
+          영문은 클래식한 Baskervville을 적용해 사뿐의 여성스럽고 세련된 분위기를 표현했습니다
+        </p>
+
+        <div class="sp-guide__fonts">
+          <div class="sp-guide__fontcol sp-guide__fontcol--kr">
+            <span class="sp-guide__lang">KR</span>
+            <ul>
+              <li style="font-weight:300">SUIT Light</li>
+              <li style="font-weight:400">SUIT Regular</li>
+              <li style="font-weight:600">SUIT SemiBold</li>
+              <li style="font-weight:700">SUIT Bold</li>
+            </ul>
+          </div>
+          <div class="sp-guide__fontcol sp-guide__fontcol--en">
+            <span class="sp-guide__lang">EN</span>
+            <ul>
+              <li style="font-weight:400">Baskervville Regular</li>
+              <li style="font-weight:500">Baskervville Medium</li>
+              <li style="font-weight:600">Baskervville SemiBold</li>
+              <li style="font-weight:700">Baskervville Bold</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color -->
+      <div class="sp-guide__color">
+        <h3 class="sp-guide__heading">Color</h3>
+        <p class="sp-guide__desc">
+          차분한 베이지와 브라운 계열로 부드럽고 편안한 브랜드 이미지를 구성했으며<br />
+          명도 차이를 활용해 콘텐츠의 위계를 구분하고 제품이 돋보이도록 설계했습니다
+        </p>
+
+        <ul class="sp-guide__swatches">
+          <li style="--c:#e6dacc">#E6DACC</li>
+          <li style="--c:#bfb1a4">#BFB1A4</li>
+          <li style="--c:#a58778">#A58778</li>
+          <li style="--c:#1c150e; color:#fff">#1C150E</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Main Page Mockup ===== -->
+  <section class="sp-mockup" aria-label="메인페이지 목업">
+    <img src="images/main-mockup.jpg"
+         width="2576" height="1717" loading="lazy"
+         alt="노트북 화면에 띄운 사뿐 리디자인 메인페이지 첫 화면. 커튼과 여성 실루엣 그림자 위로 Everyday Shoes for Every Woman 문구가 놓여 있다" />
+  </section>
+
+
+  <!-- ===== Main Page (섹션별 화면 이미지 + 설명 주석) ===== -->
+  <section class="sp-main" aria-labelledby="sp-main-title">
+    <header class="sp-main__head">
+      <h2 class="sp-main__title" id="sp-main-title">Main Page</h2>
+      <p class="sp-main__desc">
+        비주얼 정보와 텍스트의 균형감 있는 배치를 통해 세련된 브랜드 이미지를 구축하고<br />
+        독보적인 톤앤매너를 효과적으로 전달하도록 기획했습니다
+      </p>
+    </header>
+
+    <div class="sp-main__block sp-mb" style="--h:920">
+      <!-- 배경: 메인 배너 사진 + 브라운 딤(#6E573F 50%), 아래 카테고리 블록 상단 67px까지 이어짐 -->
+      <div class="sp-mb__bg" aria-hidden="true"><img src="images/mp-banner-bg.jpg" width="2576" height="987" alt="" /></div>
+      <img class="sp-mb__screen" src="images/mp-banner-screen.webp" width="2560" height="1440" alt="사뿐 메인 배너 화면" />
+      <div class="sp-note sp-note--left sp-note--light" style="--y:594; --lx:510;">
+        <h3>Main Banner</h3>
+        <p>따뜻한 베이지 톤과 그림자 비주얼, 슬로건으로 <br />감성적인 무드를 전하며 여백을 살린 상단바로 <br />직관적인 탐색이 가능하게 구성했습니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-category.webp" width="2560" height="544" alt="카테고리 내비게이션 화면" />
+      <div class="sp-note sp-note--right" style="--y:147;">
+        <h3>Category Navigation</h3>
+        <p>8가지 직관적인 아이콘과 둥근 스퀘어 썸네일 <br />정돈된 레이아웃으로 가독성과 탐색 편의성을 <br />높인 퀵 카테고리 영역입니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-style.webp" width="2560" height="1357" alt="Define Your Style 룩 큐레이션 화면" loading="lazy" />
+      <div class="sp-note sp-note--left" style="--y:208; --lx:473;">
+        <h3>Look Curation</h3>
+        <p>TPO별 탭 필터링과 깔끔한 카드 슬라이더 <br />프로그래스 바를 적용해 상황별 맞춤 상품 <br />탐색과 구매 전환이 되도록 설계했습니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-new.webp" width="2560" height="1440" alt="NEW ITEM 신상품 화면" loading="lazy" />
+      <div class="sp-note sp-note--right" style="--y:147;">
+        <h3>New Item</h3>
+        <p>좌측 대형 비주얼과 특징 해시태그, 우측 2x2 <br />그리드를 활용한 비대칭 레이아웃으로 다양한 <br />신제품과 할인 정보를 균형 있게 전달합니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-weekly.webp" width="2560" height="1267" alt="Weekly Best 화면" loading="lazy" />
+      <div class="sp-note sp-note--left" style="--y:208; --lx:430;">
+        <h3>Weekly Best</h3>
+        <p>직관적인 헤드카피와 4열 그리드로 <br />인기 상품 및 할인 정보를 명확히 <br />보여주는 주간 베스트입니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-promo.webp" width="2560" height="1267" alt="여름 샌들·웨딩 슈즈 프로모션 배너 화면" loading="lazy" />
+      <div class="sp-note sp-note--right" style="--y:90.5;">
+        <h3>Promotion Banner</h3>
+        <p>감성 화보 비주얼과 직관적인 버튼으로 구성된 <br />2단 배너를 통해 관심사별 기획전 유입을 <br />유도하는 영역입니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-concept.webp" width="2560" height="1651" alt="SOFT OFFICE STYLE 컨셉 큐레이션 화면" loading="lazy" />
+      <div class="sp-note sp-note--left" style="--y:340; --lx:430;">
+        <h3>Concept Curation</h3>
+        <p>대형 라이프스타일 화보와 하단 3열 상품 <br />카드로 감성적인 분위기와 높은 상품 <br />가독성을 선사하도록 했습니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-review.webp" width="2560" height="1267" alt="REAL REVIEW 리뷰 화면" loading="lazy" />
+      <div class="sp-note sp-note--right" style="--y:212.5;">
+        <h3>Real Review</h3>
+        <p>좌측 3열 리뷰 카드와 우측 대형 착화 컷으로 <br />구매 신뢰도와 감각적인 핏감을 동시에 <br />전달하며 구매 전환을 유도합니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-brand.webp" width="2560" height="1267" alt="브랜드 소개 화면" loading="lazy" />
+      <div class="sp-note sp-note--left" style="--y:237; --lx:430;">
+        <h3>Brand Introduction</h3>
+        <p>감성적인 연출 컷과 스토리텔링 카피로 브랜드 <br />철학을 전달하며, 깊은 정서적 유대감을 <br />형성하는 브랜드 섹션입니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-insta.webp" width="2560" height="1027" alt="Instagram 화면" loading="lazy" />
+      <div class="sp-note sp-note--right" style="--y:105;">
+        <h3>Instagram</h3>
+        <p>브랜드 해시태그와 4열 그리드 착화 컷에 <br />키워드를 더해 스타일링 영감과 세련된 <br />에디토리얼 감성을 연출했습니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block">
+      <img class="sp-main__screen" src="images/mp-store.webp" width="2560" height="800" alt="오프라인 스토어 배너 화면" loading="lazy" />
+      <div class="sp-note sp-note--left" style="--y:129; --lx:431;">
+        <h3>Offline Store</h3>
+        <p>고급스러운 쇼룸 전경 이미지로 현장감을 <br />전달하며 오프라인 매장 방문을 유도하는 <br />스토어 안내 배너입니다</p>
+      </div>
+    </div>
+    <div class="sp-main__block sp-main__block--footer">
+      <img class="sp-main__screen" src="images/mp-footer.webp" width="2560" height="449" alt="푸터 화면" loading="lazy" />
+      <div class="sp-note sp-note--right" style="--y:63.5;">
+        <h3>Footer</h3>
+        <p>베이지 톤 배경과 대형 워드마크 로고로 브랜드 <br />정체성을 완성하며 주요 기업 및 정보를 <br />명확히 전달하는 푸터 영역입니다</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 스크롤 페이드업: 화면에 들어올 때 한 번만 -->
+  <script>
+    (() => {
+      if (!document.documentElement.classList.contains('js-reveal')) return;
+      const targets = [...document.querySelectorAll('.sp-thumb__head,.sp-thumb__title,.sp-thumb__desc,.sp-thumb__row,.sp-overview__label,.sp-overview__title,.sp-overview__desc,.sp-overview__mockup,.sp-problems__label,.sp-problems__title,.sp-problems__desc,.sp-problems__item,.sp-compare__half,.sp-guide__title,.sp-guide__font,.sp-guide__color,.sp-mockup img,.sp-main__head,.sp-note')];
+      // 같은 부모 안에서 나란히 놓인 요소(문제 카드, 메타 정보, As is/To be 등)는 0.1초씩 순서대로
+      targets.forEach((el) => {
+        const sibs = targets.filter((t) => t.parentElement === el.parentElement && t.className === el.className);
+        if (sibs.length > 1) el.style.setProperty('--reveal-delay', `${Math.min(sibs.indexOf(el), 4) * 0.1}s`);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      // 첫 화면(썸네일)은 스크롤 위치와 상관없이 열리자마자 전부 나타나도록
+      const first = targets.filter((el) => el.closest('.sp-thumb'));
+      requestAnimationFrame(() => requestAnimationFrame(() => first.forEach((el) => el.classList.add('is-revealed'))));
+      const rest = targets.filter((el) => !first.includes(el));
+      rest.forEach((el) => io.observe(el));
+      // 빠르게 스크롤해 화면을 건너뛴 요소도 지나가면 바로 보이도록 보완
+      let ticking = false;
+      addEventListener('scroll', () => {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          rest.forEach((el) => {
+            if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < innerHeight * 0.92) {
+              el.classList.add('is-revealed'); io.unobserve(el);
+            }
+          });
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
